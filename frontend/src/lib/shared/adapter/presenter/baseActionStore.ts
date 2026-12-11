@@ -31,6 +31,10 @@ export abstract class BaseActionStore<T, U = void> implements ActionStore<T, U> 
 		this.state.set(AsyncState.success(data));
 	}
 
+	reset(data: T | null = null): void {
+		this.state.set(AsyncState.idle(data));
+	}
+
 	protected abstract execute(arg: U): Promise<T | null>;
 
 	protected async run(arg: U): Promise<AsyncState<T>> {

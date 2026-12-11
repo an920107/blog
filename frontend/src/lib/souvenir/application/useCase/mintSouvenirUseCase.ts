@@ -1,0 +1,25 @@
+import type {
+	MintProgressObserver,
+	SouvenirContractRepository,
+} from '$lib/souvenir/application/port/souvenirContractRepository';
+import type { MintReceipt } from '$lib/souvenir/domain/entity/mintReceipt';
+import type { SouvenirContractSpec } from '$lib/souvenir/domain/entity/souvenirContractSpec';
+import type { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
+import { SouvenirError, SouvenirErrorCode } from '$lib/souvenir/domain/error/souvenirError';
+
+export class MintSouvenirUseCase {
+	constructor(
+		private readonly souvenirContractRepository: SouvenirContractRepository,
+		private readonly contractSpec: SouvenirContractSpec
+	) {}
+
+	async execute(
+		connection: WalletConnection,
+		observer?: MintProgressObserver
+	): Promise<MintReceipt> {
+		if (!connection.isOnChain(this.contractSpec.chainId)) {
+			throw new SouvenirError(SouvenirErrorCode.WrongNetwork);
+		}
+		return this.souvenirContractRepository.mint(connection.address, observer);
+	}
+}

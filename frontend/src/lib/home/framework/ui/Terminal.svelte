@@ -1,15 +1,20 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 
+	import { resolve } from '$app/paths';
 	import TerminalLastLine from '$lib/home/framework/ui/TerminalLastLine.svelte';
 	import TerminalNormalLine from '$lib/home/framework/ui/TerminalNormalLine.svelte';
+	import TerminalPromptLine from '$lib/home/framework/ui/TerminalPromptLine.svelte';
 	import { cn } from '$lib/shared/framework/components/utils';
 	import { Strings } from '$lib/strings';
 
 	const lines = Strings.SELF_INTRODUCTION_LINES;
+	const promptActionClass =
+		'min-w-0 cursor-pointer truncate text-left text-terminal-foreground/45 transition-colors hover:text-terminal-prompt focus-visible:text-terminal-prompt focus-visible:outline-none';
 
 	let isReady: boolean = $state(false);
 	let currentIndex: number = $state(0);
+	let showSouvenirHelp: boolean = $state(false);
 
 	let element: HTMLDivElement | null = null;
 	let observer: IntersectionObserver | null = null;
@@ -40,7 +45,7 @@
 	});
 
 	function onLastLineComplete() {
-		if (currentIndex < lines.length - 1) {
+		if (currentIndex < lines.length) {
 			currentIndex++;
 		}
 	}
@@ -65,9 +70,31 @@
 		{/each}
 
 		{#if isReady}
-			{#key currentIndex}
-				<TerminalLastLine text={lines[currentIndex]} onComplete={onLastLineComplete} />
-			{/key}
+			{#if currentIndex < lines.length}
+				{#key currentIndex}
+					<TerminalLastLine text={lines[currentIndex]} onComplete={onLastLineComplete} />
+				{/key}
+			{:else if !showSouvenirHelp}
+				<TerminalPromptLine>
+					<button type="button" onclick={() => (showSouvenirHelp = true)} class={promptActionClass}>
+						{Strings.TERMINAL_COMMAND_SOUVENIR_HELP_HINT}
+					</button>
+				</TerminalPromptLine>
+			{:else}
+				<TerminalNormalLine text={Strings.TERMINAL_COMMAND_SOUVENIR_HELP_HINT} />
+				{@render souvenirHelpOutput()}
+				<TerminalPromptLine>
+					<a href={resolve('/souvenir')} class={promptActionClass}>
+						{Strings.TERMINAL_COMMAND_SOUVENIR_HINT}
+					</a>
+				</TerminalPromptLine>
+			{/if}
 		{/if}
 	</div>
 </div>
+
+{#snippet souvenirHelpOutput()}
+	<div class="flex flex-col gap-y-1 pl-4 md:pl-5">
+		<p class="text-terminal-foreground/80">{Strings.TERMINAL_COMMAND_SOUVENIR_HELP_CONTENT}</p>
+	</div>
+{/snippet}

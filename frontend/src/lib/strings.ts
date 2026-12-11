@@ -164,9 +164,118 @@ export abstract class Strings {
 	static readonly SHARE_TO_X: string = 'X';
 	static readonly SITE_DESCRIPTION: string = Strings.SELF_INTRODUCTION_LINES.join('，');
 	static readonly SITE_OWNER: string = 'SquidSpirit';
+	static readonly SOUVENIR: string = '鏈上紀念品';
+	static readonly SOUVENIR_ALREADY_CLAIMED_DESCRIPTION: string =
+		'每個錢包地址限領 1 枚，感謝你的收藏！';
+	static readonly SOUVENIR_ALREADY_CLAIMED_TITLE: string = '此地址已領取過紀念品';
+	static readonly SOUVENIR_ARTWORK_ALT: string = '0xFF - SquidSpirit On-Chain 紀念品預覽圖';
+	static readonly SOUVENIR_BROWSER_WALLET: string = '瀏覽器錢包';
+	static readonly SOUVENIR_CHECKING_STATUS: string = '正在查詢鏈上狀態...';
+	static readonly SOUVENIR_CONNECT_WALLET: string = '連接錢包';
+	static readonly SOUVENIR_CONNECTED_WALLET: string = '已連接錢包';
+	static readonly SOUVENIR_DESCRIPTION: string =
+		'將 魚之魷魂 SquidSpirit 的 logo 發行於以太坊主網的免費開源紀念品 0xFF - SquidSpirit On-Chain，無商業販售且無限量供應，作為技術實驗與收藏留念。';
+	static readonly SOUVENIR_DESCRIPTION_CONTENT: string = [
+		'推出此紀念品的時間是 2026 年底，NFT 這玩意早就退流行，甚至有些負面的標籤。但我也不知怎麼地突然心血來潮，想到之前從未發行過、甚至從未擁有過任何一枚 NFT，感覺將自己的足跡留在區塊鏈網路上是一件很酷的事情，於是決定將我個人部落格**魚之魷魂 SquidSpirit** 的 logo 發行成 NFT。部落格的 logo 有淺色與深色模式，我將淺色模式的 NFT 打造成這世界上唯一的一枚，且只有我擁有，而深色模式的則給大家免費自由領取。',
+		'我原本以為發行 NFT 是一件很簡單的事情，只要到平台上（我是使用 Manifold）點幾個按鈕、上傳圖片、設定一些屬性就好。直到我設定完深色模式，也就是打算免費送給大家的 NFT 時，才發現平台果然也是要賺錢的，儘管我將金額設成免費，領取者仍然需要負擔少量的金額給平台，為此我必須自己撰寫智能合約。不過也正是因為如此，我才有機會更深入的去認識以太坊智能合約，不然過往持有加密貨幣都只是在看表面而已，沒有真的參與進區塊鏈網路的感覺。',
+		'我知道 NFT 現在惡名昭彰，過去最瘋狂的時候各種智能合約詐騙層出不窮。雖然我沒有資格要求各位信任我，但我盡可能坦蕩的將部落格與合約的原始碼都開放給大家檢視。',
+	].join('\n\n');
+	static readonly SOUVENIR_DISCONNECT_WALLET: string = '中斷連接';
+	static readonly SOUVENIR_ERROR_ALREADY_CLAIMED: string = '此地址已領取過紀念品。';
+	static readonly SOUVENIR_ERROR_INSUFFICIENT_FUNDS: string =
+		'錢包 ETH 餘額不足以支付主網 gas fee。';
+	static readonly SOUVENIR_ERROR_MINT_PAUSED: string = '目前合約已暫停鑄造。';
+	static readonly SOUVENIR_ERROR_UNKNOWN: string =
+		'交易或連線失敗，請稍後再試或改由 Etherscan 操作。';
+	static readonly SOUVENIR_ERROR_USER_REJECTED: string = '你已取消錢包操作。';
+	static readonly SOUVENIR_ESCAPE_HATCH_HINT: (params: { etherscanWriteUrl: URL }) => string = ({
+		etherscanWriteUrl,
+	}) =>
+		`不想在網站連接錢包？前往[已驗證的 Etherscan 合約](${etherscanWriteUrl.href}){target="_blank"}直接呼叫 \`mint()\` 函式`;
+	static readonly SOUVENIR_HEADER_CONTENT: () => string = () =>
+		`# ${Strings.SOUVENIR_TITLE}\n\n${Strings.SOUVENIR_DESCRIPTION_CONTENT}`;
+	static readonly SOUVENIR_MINT_BUTTON: string = '免費鑄造（需自付以太坊 gas fee）';
+	static readonly SOUVENIR_MINT_CONFIRMING: string = '請在錢包中確認交易...';
+	static readonly SOUVENIR_MINT_PAUSED_DESCRIPTION: string =
+		'合約目前處於暫停狀態，暫不開放新的鑄造。';
+	static readonly SOUVENIR_MINT_PAUSED_TITLE: string = '目前暫停鑄造';
+	static readonly SOUVENIR_MINT_PENDING: string = '等待區塊鏈確認中...';
+	static readonly SOUVENIR_MINT_SECTION_TITLE: string = '鑄造紀念品';
+	static readonly SOUVENIR_MINT_SIMULATING: string = '正在預檢交易...';
+	static readonly SOUVENIR_MINT_SUCCESS_DESCRIPTION: string =
+		'紀念品已成功發送至你的錢包。OpenSea 索引可能需要數十秒更新。';
+	static readonly SOUVENIR_MINT_SUCCESS_TITLE: string = '鑄造完成！';
+	static readonly SOUVENIR_MOCK_PRESET_ALREADY_CLAIMED: string = '已領取';
+	static readonly SOUVENIR_MOCK_PRESET_CHECKING: string = '查詢中';
+	static readonly SOUVENIR_MOCK_PRESET_CONFIRMING: string = '等待簽名';
+	static readonly SOUVENIR_MOCK_PRESET_DISCONNECTED: string = '未連線';
+	static readonly SOUVENIR_MOCK_PRESET_ERROR_FUNDS: string = 'Gas 不足';
+	static readonly SOUVENIR_MOCK_PRESET_NO_WALLET: string = '無錢包';
+	static readonly SOUVENIR_MOCK_PRESET_PAUSED: string = '暫停鑄造';
+	static readonly SOUVENIR_MOCK_PRESET_PENDING: string = '等待上鏈';
+	static readonly SOUVENIR_MOCK_PRESET_READY: string = '可鑄造';
+	static readonly SOUVENIR_MOCK_PRESET_SIMULATING: string = '交易預檢';
+	static readonly SOUVENIR_MOCK_PRESET_SUCCESS: string = '鑄造完成';
+	static readonly SOUVENIR_MOCK_PRESET_WRONG_NETWORK: string = '錯誤網路';
+	static readonly SOUVENIR_MOCK_TOOLBAR_LABEL: string = 'Mock 狀態切換';
+	static readonly SOUVENIR_NO_WALLET_DETECTED: string =
+		'目前偵測不到瀏覽器錢包擴充功能（如 MetaMask、Rabby 等）。請安裝錢包外掛、於手機錢包內建瀏覽器開啟此頁，或直接前往 Etherscan 合約頁面鑄造。';
+	static readonly SOUVENIR_SAFETY_CONTENT: string = [
+		'- 免費鑄造且無限量供應，僅需自付以太坊 gas fee，無商業販售或財務價值承諾。',
+		'- 僅呼叫單一公開函式 `mint()`，不要求授權與離線簽名，合約本身不接收 ETH。',
+		'- 每個錢包地址限領 1 枚，鑄造前會先在本地預檢，避免送出會失敗的請求。',
+		'- 圖片與 metadata 存放於 Arweave 永久儲存，透過 Manifold Creator Core 發行。',
+	].join('\n');
+	static readonly SOUVENIR_SAFETY_TITLE: string = '安全邊界與鑄造說明';
+	static readonly SOUVENIR_SELECT_WALLET: string = '選擇瀏覽器錢包';
+	static readonly SOUVENIR_SWITCH_NETWORK: string = '切換至 Ethereum Mainnet';
+	static readonly SOUVENIR_SWITCHING_NETWORK: string = '切換網路中...';
+	static readonly SOUVENIR_TITLE: string = 'SquidSpirit 鏈上紀念品';
+	static readonly SOUVENIR_TOKEN_ID_PREFIX: string = 'Token ID #';
+	static readonly SOUVENIR_TOKEN_NAME: string = '0xFF - SquidSpirit On-Chain';
+	static readonly SOUVENIR_TOKEN_SPEC_SHORT: string = 'ERC-721 / Arweave';
+	static readonly SOUVENIR_VERIFY_CONTENT: (params: {
+		extensionLabel: string;
+		extensionUrl: URL;
+		creatorLabel: string;
+		creatorUrl: URL;
+		contractSourceUrl: URL;
+		blogSourceUrl: URL;
+		metadataUrl: URL;
+		openseaUrl: URL;
+	}) => string = ({
+		extensionLabel,
+		extensionUrl,
+		creatorLabel,
+		creatorUrl,
+		contractSourceUrl,
+		blogSourceUrl,
+		metadataUrl,
+		openseaUrl,
+	}) =>
+		[
+			'| 項目 | 內容 |',
+			'| --- | --- |',
+			'| 網路 | Ethereum Mainnet |',
+			`| 鑄造合約 (Extension) | [${extensionLabel}](${extensionUrl.href}){target="_blank"} |`,
+			`| 主合約 (Creator Core) | [${creatorLabel}](${creatorUrl.href}){target="_blank"} |`,
+			`| 合約原始碼 | [squid/squidspirit-mint-extension](${contractSourceUrl.href}){target="_blank"} |`,
+			`| 部落格原始碼 | [squid/blog](${blogSourceUrl.href}){target="_blank"} |`,
+			`| 鏈上檔案與平台預覽 | [Metadata JSON (Arweave)](${metadataUrl.href}){target="_blank"} / [OpenSea](${openseaUrl.href}){target="_blank"} |`,
+		].join('\n');
+	static readonly SOUVENIR_VERIFY_TITLE: string = '鏈上合約與開源驗證';
+	static readonly SOUVENIR_VIEW_ON_OPENSEA: string = '在 OpenSea 查看';
+	static readonly SOUVENIR_VIEW_TX_ON_ETHERSCAN: string = '在 Etherscan 查看交易';
+	static readonly SOUVENIR_WRONG_NETWORK_DESCRIPTION: string =
+		'此紀念品合約部署於以太坊主網，請切換網路後繼續。';
+	static readonly SOUVENIR_WRONG_NETWORK_TITLE: string = '請切換至 Ethereum Mainnet';
 	static readonly SQUID: string = 'Squid';
 	static readonly SQUID_ZH: string = '魷魚';
 	static readonly SUBMIT: string = 'Submit';
+	static readonly TERMINAL_COMMAND_SOUVENIR_HELP_HINT: string = './souvenir --help';
+	static readonly TERMINAL_COMMAND_SOUVENIR_HELP_CONTENT: string =
+		'執行 ./souvenir 以進入紀念品頁面，可領取 SquidSpirit 鏈上紀念品';
+	static readonly TERMINAL_COMMAND_SOUVENIR_HINT: string = './souvenir';
 	static readonly TERMINAL_PATH: string = '/Documents/blog';
 	static readonly TERMINAL_USER: string = 'squid';
 	static readonly TERMS_NOT_FOUND_PREFIX: string = 'Terms document';

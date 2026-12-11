@@ -21,7 +21,7 @@
 		{@render icons()}
 		{@render divider()}
 		<div class="flex flex-col items-start gap-4">
-			{@render policies('start')}
+			{@render links('start')}
 			{@render copyright()}
 		</div>
 	</div>
@@ -30,7 +30,7 @@
 {#snippet mobileLayout()}
 	<div class="mx-auto flex flex-col items-center justify-center gap-8 px-4 py-12">
 		{@render icons()}
-		{@render policies('center')}
+		{@render links('center')}
 		{@render copyright()}
 	</div>
 {/snippet}
@@ -62,12 +62,13 @@
 	</div>
 {/snippet}
 
-{#snippet policies(align: 'center' | 'start')}
+{#snippet links(align: 'center' | 'start')}
 	{@const privacyPolicyName = 'privacy-policy'}
 	{@const aiUsagePolicyName = 'ai-usage-policy'}
 	<div class={cn('flex flex-col justify-center gap-1', `items-${align}`)}>
 		<a href={resolve('/terms/[name]', { name: privacyPolicyName })}>{Strings.PRIVACY_POLICY}</a>
 		<a href={resolve('/terms/[name]', { name: aiUsagePolicyName })}>{Strings.AI_USAGE_POLICY}</a>
+		<a href={resolve('/souvenir')}>{Strings.SOUVENIR}</a>
 	</div>
 {/snippet}
 
@@ -76,5 +77,5 @@
 {/snippet}
 
 {#snippet divider()}
-	<div class="h-20 w-0.5 bg-border-strong"></div>
+	<div class="h-24 w-px bg-border-strong"></div>
 {/snippet}

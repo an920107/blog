@@ -13,6 +13,7 @@ import { DrawerConfiguredStore } from '$lib/shared/adapter/presenter/store/drawe
 import { ApiClient } from '$lib/shared/framework/http/apiClient';
 import { FetchHttpClient } from '$lib/shared/framework/http/fetchHttpClient';
 import { createMockFetch } from '$lib/shared/framework/mock/mockApiFetch';
+import { createSouvenirModule, type SouvenirModule } from '$lib/souvenir/composition';
 
 export class Container {
 	private readonly auth: AuthModule;
@@ -20,9 +21,11 @@ export class Container {
 	private readonly label: LabelModule;
 	private readonly post: PostModule;
 	private readonly seo: SeoModule;
+	private readonly souvenir: SouvenirModule;
 
 	constructor(fetchFn: typeof fetch) {
-		const effectiveFetch = dev && Environment.USE_MOCK_API ? createMockFetch(fetchFn) : fetchFn;
+		const useMock = dev && Environment.USE_MOCK_API;
+		const effectiveFetch = useMock ? createMockFetch(fetchFn) : fetchFn;
 		const apiClient = new ApiClient(new FetchHttpClient(effectiveFetch), Environment.API_BASE_URL);
 
 		this.auth = createAuthModule(apiClient);
@@ -30,6 +33,7 @@ export class Container {
 		this.label = createLabelModule(apiClient);
 		this.post = createPostModule(apiClient);
 		this.seo = createSeoModule(this.post);
+		this.souvenir = createSouvenirModule({ useMock });
 	}
 
 	createDrawerConfiguredStore(): DrawerConfiguredStore {
@@ -90,5 +94,33 @@ export class Container {
 
 	createLabelUpdatedStore() {
 		return this.label.createLabelUpdatedStore();
+	}
+
+	createSouvenirWalletsDiscoveredStore() {
+		return this.souvenir.createWalletsDiscoveredStore();
+	}
+
+	createSouvenirWalletConnectedStore() {
+		return this.souvenir.createWalletConnectedStore();
+	}
+
+	createSouvenirNetworkSwitchedStore() {
+		return this.souvenir.createNetworkSwitchedStore();
+	}
+
+	createSouvenirEligibilityCheckedStore() {
+		return this.souvenir.createEligibilityCheckedStore();
+	}
+
+	createSouvenirMintedStore() {
+		return this.souvenir.createSouvenirMintedStore();
+	}
+
+	getSouvenirContractInfo() {
+		return this.souvenir.getContractInfo();
+	}
+
+	getSouvenirMockScenario() {
+		return this.souvenir.getMockScenario();
 	}
 }

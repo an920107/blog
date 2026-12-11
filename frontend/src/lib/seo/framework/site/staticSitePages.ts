@@ -11,6 +11,7 @@ export function listStaticSitePageUrls(): readonly string[] {
 	const paths = [
 		resolve('/'),
 		resolve('/post'),
+		resolve('/souvenir'),
 		...TERMS_DOCUMENTS.map((document) => resolve('/terms/[name]', { name: document.pathname })),
 	];
 
