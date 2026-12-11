@@ -99,7 +99,7 @@ export class ColorViewModel {
 	}
 
 	get contrastingTextColor(): string {
-		return this.isDark ? '#ffffff' : 'inherit';
+		return this.isDark ? '#ffffff' : '#1f2937';
 	}
 
 	private toHsl(): Hsl {

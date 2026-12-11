@@ -198,11 +198,11 @@
 				</a>
 			{/each}
 		</div>
-		<h1 class="text-3xl leading-tight font-bold text-gray-800 sm:text-4xl md:text-5xl">
+		<h1 class="text-3xl leading-tight font-bold text-heading sm:text-4xl md:text-5xl">
 			{postInfo?.title}
 		</h1>
 		<p>{postInfo?.description}</p>
-		<p class="text-gray-500">{postInfo?.publishedTime?.toLocalISODate()}</p>
+		<p class="text-muted-foreground">{postInfo?.publishedTime?.toLocalISODate()}</p>
 		{@render mediaShare()}
 	</div>
 {/snippet}
@@ -241,7 +241,7 @@
 
 {#snippet toc()}
 	<div class="space-y-1">
-		<p class="mb-2 truncate font-medium text-gray-800">{Strings.TOC}</p>
+		<p class="mb-2 truncate font-medium text-heading">{Strings.TOC}</p>
 		{#each headings as heading (heading.id)}
 			{@const padding = (heading.level - 2) * 1.5}
 			{@const isActive = activeHeadingId === heading.id}
@@ -249,8 +249,8 @@
 				<button
 					class={cn(
 						'w-fit max-w-full overflow-hidden text-left',
-						'font-light text-nowrap text-ellipsis decoration-gray-400 hover:underline',
-						isActive ? 'text-gray-900' : 'text-gray-400'
+						'font-light text-nowrap text-ellipsis decoration-subtle-foreground hover:underline',
+						isActive ? 'text-heading' : 'text-subtle-foreground'
 					)}
 					onclick={() => smoothScrollToHeading(heading.id)}
 				>

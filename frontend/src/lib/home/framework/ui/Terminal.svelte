@@ -53,9 +53,9 @@
 		bind:this={element}
 		class={cn(
 			'flex w-full flex-col gap-y-1.5 p-4 pb-28 md:gap-y-2.5 md:p-8 md:pb-32',
-			'border-true-gray-800 bg-true-gray-700',
+			'border-terminal-border bg-terminal-bg',
 			'rounded-2xl border-4 shadow-lg md:rounded-3xl md:border-8 md:shadow-xl',
-			'font-mono font-medium text-gray-50 md:text-lg',
+			'font-mono font-medium text-terminal-foreground md:text-lg',
 			'transition-opacity duration-300',
 			isReady ? 'opacity-100' : 'opacity-0'
 		)}

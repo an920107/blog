@@ -7,7 +7,7 @@
 	const currentYear = new Date().getFullYear();
 </script>
 
-<footer class="border-t border-gray-300 text-center text-sm text-gray-600">
+<footer class="border-t border-border-strong text-center text-sm text-muted-foreground">
 	<div class="md:hidden">
 		{@render mobileLayout()}
 	</div>
@@ -76,5 +76,5 @@
 {/snippet}
 
 {#snippet divider()}
-	<div class="h-20 w-0.5 bg-gray-300"></div>
+	<div class="h-20 w-0.5 bg-border-strong"></div>
 {/snippet}

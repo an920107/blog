@@ -81,7 +81,7 @@
 
 <div class="dashboard-container mb-10">
 	<div class="flex flex-row items-center justify-between">
-		<h1 class="py-16 text-5xl font-bold text-gray-800">{Strings.LABEL_DETAILS}</h1>
+		<h1 class="py-16 text-5xl font-bold text-heading">{Strings.LABEL_DETAILS}</h1>
 		{#key formDefaultValues}
 			<EditLabelDialog
 				title={Strings.UPDATE_LABEL}

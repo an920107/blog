@@ -90,7 +90,7 @@
 		{defaultValues.keyword || Strings.SEARCH_PLACEHOLDER}
 	</span>
 	{#if hasLabelFilter}
-		<i class="fa-solid fa-filter shrink-0 text-blue-600" aria-hidden="true"></i>
+		<i class="fa-solid fa-filter shrink-0 text-brand-accent" aria-hidden="true"></i>
 	{/if}
 </button>
 
@@ -107,7 +107,7 @@
 >
 	<i class="fa-solid fa-magnifying-glass size-4"></i>
 	{#if hasActiveQuery}
-		<span class="absolute -top-1 -right-1 size-2 rounded-full bg-blue-600"></span>
+		<span class="absolute -top-1 -right-1 size-2 rounded-full bg-brand"></span>
 	{/if}
 </button>
 

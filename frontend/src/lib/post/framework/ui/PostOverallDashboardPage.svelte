@@ -49,7 +49,7 @@
 
 <div class="dashboard-container mb-10">
 	<div class="flex flex-row items-center justify-between">
-		<h1 class="py-16 text-5xl font-bold text-gray-800">{Strings.DASHBOARD_POST}</h1>
+		<h1 class="py-16 text-5xl font-bold text-heading">{Strings.DASHBOARD_POST}</h1>
 		<EditPostDialog
 			mode="create"
 			triggerButtonText={Strings.CREATE}

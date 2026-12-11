@@ -14,6 +14,7 @@
 	import { page } from '$app/state';
 	import { DrawerConfiguredStore } from '$lib/shared/adapter/presenter/store/drawerConfiguredStore';
 	import { cn } from '$lib/shared/framework/components/utils';
+	import ThemeToggle from '$lib/shared/framework/ui/ThemeToggle.svelte';
 	import { Strings } from '$lib/strings';
 
 	const { actions, search }: { actions: NavigationActionProps[]; search?: Snippet } = $props();
@@ -72,7 +73,7 @@
      the navbar content stays put when a dialog opens and the scrollbar disappears. -->
 <nav
 	class={cn(
-		'fixed top-0 right-0 left-0 z-50 border-b border-gray-300 bg-white',
+		'fixed top-0 right-0 left-0 z-50 border-b border-border-strong bg-background',
 		'transition-transform duration-300',
 		isVisible ? 'translate-y-0' : '-translate-y-full'
 	)}
@@ -85,15 +86,22 @@
 		)}
 	>
 		<a class="flex flex-row items-center gap-x-2" href={resolve('/')}>
-			<img class="mt-1 size-10" src="/icon/logo-light.svg" alt={Strings.LOGO_ALT} />
-			<span class="text-2xl font-black text-gray-800">魚之魷魂</span>
+			<img class="mt-1 size-10 dark:hidden" src="/icon/logo-light.svg" alt={Strings.LOGO_ALT} />
+			<img
+				class="mt-1 hidden size-10 dark:block"
+				src="/icon/logo-dark.svg"
+				alt={Strings.LOGO_ALT}
+			/>
+			<span class="text-2xl font-black text-heading">魚之魷魂</span>
 		</a>
 
 		<div class="flex flex-row items-center gap-x-6 md:gap-x-8">
 			{@render search?.()}
 			<div class="flex flex-row items-center gap-x-6 max-md:hidden">
 				{@render actionLinks()}
+				<ThemeToggle />
 			</div>
+			<ThemeToggle class="md:hidden" />
 			<button
 				type="button"
 				class="md:hidden"
@@ -115,9 +123,9 @@
 			{href}
 			class={cn(
 				'rounded-[0.375rem] px-2.5 py-1 font-extrabold md:rounded md:px-1.5 md:py-0',
-				isSelected ? 'bg-blue-600 text-white' : 'bg-transparent text-gray-800',
+				isSelected ? 'bg-brand text-brand-foreground' : 'bg-transparent text-heading',
 				'transition-colors duration-200',
-				isSelected ? 'hover:bg-blue-700' : 'hover:bg-gray-100'
+				isSelected ? 'hover:bg-brand-hover' : 'hover:bg-accent'
 			)}
 			onclick={() => {
 				// Resetting scroll position by set `top` as 0 since drawer prevents scrolling

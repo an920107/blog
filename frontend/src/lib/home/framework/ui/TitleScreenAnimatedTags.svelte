@@ -41,11 +41,11 @@
 		{isTagsVisible ? 'opacity-100' : 'opacity-0'}"
 >
 	<div
-		class="absolute inset-0 bg-linear-to-r from-transparent via-transparent via-60% to-white"
+		class="absolute inset-0 bg-linear-to-r from-transparent via-transparent via-60% to-background"
 	></div>
 	<div class="flex flex-row items-center gap-x-2 overflow-hidden">
 		{#each showingTags as tag (tag)}
-			<span class="text-nowrap text-gray-400"># {tag}</span>
+			<span class="text-nowrap text-subtle-foreground"># {tag}</span>
 		{/each}
 	</div>
 </div>

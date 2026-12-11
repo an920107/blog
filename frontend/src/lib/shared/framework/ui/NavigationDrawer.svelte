@@ -52,7 +52,7 @@
 </script>
 
 {#if drawerViewModel?.isOpen}
-	<div transition:fade class="fixed inset-0 z-99 bg-black/15 backdrop-blur-md">
+	<div transition:fade class="fixed inset-0 z-99 bg-overlay backdrop-blur-md">
 		<button
 			aria-label={Strings.CLOSE_MENU}
 			class="h-full w-full cursor-default!"
@@ -62,12 +62,13 @@
 	<div
 		transition:drawerTransition
 		class={cn(
-			'fixed top-0 right-0 bottom-0 z-100 origin-right rounded-l-3xl bg-white',
+			'fixed top-0 right-0 bottom-0 z-100 origin-right rounded-l-3xl bg-card',
 			'flex w-2xs max-w-5/6 flex-col gap-y-8 px-4 py-5'
 		)}
 	>
 		<div class="flex flex-row items-center justify-between">
-			<img class="size-10" src="/icon/logo-light.svg" alt={Strings.LOGO_ALT} />
+			<img class="size-10 dark:hidden" src="/icon/logo-light.svg" alt={Strings.LOGO_ALT} />
+			<img class="hidden size-10 dark:block" src="/icon/logo-dark.svg" alt={Strings.LOGO_ALT} />
 			<button type="button" aria-label={Strings.CLOSE_MENU} onclick={() => setDrawerOpen(false)}>
 				<i class="fa-solid fa-xmark size-2"></i>
 			</button>

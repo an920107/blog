@@ -20,8 +20,8 @@
 
 <div
 	class={cn(
-		'size-11 rounded-full border border-gray-200 bg-white',
-		'hover:border-gray-300 hover:bg-gray-100',
+		'size-11 rounded-full border border-border bg-card',
+		'hover:border-border-strong hover:bg-accent',
 		className
 	)}
 >
@@ -31,7 +31,7 @@
 			rel="external"
 			target="_blank"
 			aria-label={label}
-			class="flex size-full cursor-pointer items-center justify-center text-gray-600 no-underline"
+			class="flex size-full cursor-pointer items-center justify-center text-muted-foreground no-underline"
 		>
 			{@render children()}
 		</a>
@@ -39,7 +39,7 @@
 		<button
 			type="button"
 			aria-label={label}
-			class="flex size-full cursor-pointer items-center justify-center text-gray-600"
+			class="flex size-full cursor-pointer items-center justify-center text-muted-foreground"
 			{onclick}
 		>
 			{@render children()}

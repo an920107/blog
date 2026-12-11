@@ -30,8 +30,8 @@
 >
 	<div
 		class={cn(
-			'relative aspect-video overflow-hidden rounded-2xl bg-gray-200',
-			'transition-shadow duration-300 group-hover:shadow-xl group-hover:shadow-black/5'
+			'relative aspect-video overflow-hidden rounded-2xl bg-surface-muted',
+			'transition-shadow duration-300 group-hover:shadow-xl group-hover:shadow-black/5 dark:group-hover:shadow-black/30'
 		)}
 	>
 		<img
@@ -46,14 +46,14 @@
 			onerror={onImageError}
 		/>
 		{#if isImageLoading || isImageError}
-			<div class="absolute inset-0 flex items-center justify-center bg-gray-200"></div>
+			<div class="absolute inset-0 flex items-center justify-center bg-surface-muted"></div>
 		{/if}
 	</div>
 	<div class="flex flex-col gap-y-2.5">
 		{@render labelsView(postInfo.labels)}
-		<h2 class="line-clamp-1 text-lg font-bold text-gray-800">{postInfo.title}</h2>
+		<h2 class="line-clamp-1 text-lg font-bold text-heading">{postInfo.title}</h2>
 		<p class="line-clamp-3 text-justify text-sm">{postInfo.description}</p>
-		<span class="text-sm text-gray-500">{postInfo.publishedTime?.toLocalISODate()}</span>
+		<span class="text-sm text-muted-foreground">{postInfo.publishedTime?.toLocalISODate()}</span>
 	</div>
 </a>
 
@@ -63,7 +63,7 @@
 			<PostLabel {label} />
 		{/each}
 		{#if labels.length > 2}
-			<div class="rounded-full bg-gray-200 px-2 py-0.5 text-xs">
+			<div class="rounded-full bg-surface-muted px-2 py-0.5 text-xs">
 				<span>+{labels.length - 2}</span>
 			</div>
 		{/if}

@@ -70,7 +70,7 @@
 				{disabled}
 			/>
 			{#if isFileInputError}
-				<p class="text-sm text-red-500">{fileInputErrorMessage}</p>
+				<p class="text-sm text-destructive">{fileInputErrorMessage}</p>
 			{/if}
 		</form>
 

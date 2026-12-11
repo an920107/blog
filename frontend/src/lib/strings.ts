@@ -173,6 +173,7 @@ export abstract class Strings {
 	static readonly TERMS_NOT_FOUND_SUFFIX: string = 'not found';
 	static readonly TITLE: string = 'Title';
 	static readonly TOC: string = '章節目錄';
+	static readonly TOGGLE_THEME: string = '切換深淺主題';
 	static readonly UNKNOWN_ERROR: string = 'Unknown error';
 	static readonly UPDATE_LABEL: string = 'Update Label';
 	static readonly UPDATE_POST: string = 'Update Post';

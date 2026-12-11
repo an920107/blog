@@ -55,16 +55,16 @@
 	<div class="flex w-full flex-row flex-nowrap items-center gap-x-1.5 text-nowrap md:gap-x-2">
 		<span>
 			<span>╭─ {Strings.TERMINAL_USER} </span>
-			<span class="text-blue-500">
+			<span class="text-terminal-path">
 				~<span class="max-md:hidden">{Strings.TERMINAL_PATH}</span>
 			</span>
 		</span>
-		<div class="h-0.5 w-full bg-gray-50"></div>
+		<div class="h-0.5 w-full bg-terminal-foreground"></div>
 		<span> {timeText}</span>
 	</div>
 	<div class="flex w-full flex-row gap-x-1.5 md:gap-x-2">
 		<span>
-			╰─<span class="text-green-400">❯</span>
+			╰─<span class="text-terminal-prompt">❯</span>
 		</span>
 		<span>{showingText}</span>
 		<TerminalCursor />

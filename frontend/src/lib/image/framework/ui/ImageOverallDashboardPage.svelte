@@ -56,7 +56,7 @@
 
 <div class="dashboard-container mb-10">
 	<div class="flex flex-row items-center justify-between">
-		<h1 class="py-16 text-5xl font-bold text-gray-800">{Strings.DASHBOARD_IMAGE}</h1>
+		<h1 class="py-16 text-5xl font-bold text-heading">{Strings.DASHBOARD_IMAGE}</h1>
 		<UploadImageDialog
 			disabled={imageUploadedState.isLoading()}
 			onSubmit={onUploadImageDialogSubmit}
@@ -65,7 +65,7 @@
 
 	<div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
 		{#each imagesState.data ?? [] as image (image.id)}
-			<div class="group relative aspect-square overflow-hidden rounded-lg bg-gray-100">
+			<div class="group relative aspect-square overflow-hidden rounded-lg bg-muted">
 				<img
 					src={image.url.href}
 					alt="{Strings.IMAGE} {image.id}"

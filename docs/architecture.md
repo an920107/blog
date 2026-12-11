@@ -255,7 +255,9 @@ Tailwind CSS 4 via `@tailwindcss/vite`; the shared primitive components in
 `bits-ui`, so their file names are lowercase and kebab-case (`dialog-content.svelte`).
 Feature UI components are plain Svelte components in PascalCase
 (`PostPreview.svelte`). Class names are merged with `cn()` from
-`shared/framework/components/utils.ts`.
+`shared/framework/components/utils.ts`. Semantic theme tokens for light and dark
+modes are defined in `src/app.css` (`:root` / `.dark` with `@theme inline`), and
+theme switching is managed via `mode-watcher`.
 
 ## 6. Coding conventions
 

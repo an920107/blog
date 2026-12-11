@@ -3,6 +3,6 @@
 </script>
 
 <div class="flex w-full flex-row gap-x-1.5 md:gap-x-2">
-	<span class="text-green-400">❯</span>
+	<span class="text-terminal-prompt">❯</span>
 	<span>{text}</span>
 </div>

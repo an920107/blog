@@ -18,10 +18,10 @@
 
 <div class="dashboard-container mb-10">
 	<div class="flex flex-row items-center justify-between py-16">
-		<h1 class="text-5xl font-bold text-gray-800">{Strings.IMAGE_DETAILS}</h1>
+		<h1 class="text-5xl font-bold text-heading">{Strings.IMAGE_DETAILS}</h1>
 		<a
 			href={resolve('/dashboard/image')}
-			class="rounded-lg bg-gray-100 px-4 py-2 text-gray-600 transition-colors hover:bg-gray-200"
+			class="rounded-lg bg-muted px-4 py-2 text-muted-foreground transition-colors hover:bg-surface-muted"
 		>
 			{Strings.BACK_TO_GALLERY}
 		</a>
@@ -61,16 +61,16 @@
 		</Table>
 
 		<div class="mt-16">
-			<div class="overflow-hidden bg-gray-100">
+			<div class="overflow-hidden bg-muted">
 				<img src={image.url.href} alt="{Strings.IMAGE} {image.id}" class="w-full object-contain" />
 			</div>
 		</div>
 	{:else if imageState.isLoading()}
 		<div class="flex h-64 items-center justify-center">
-			<p class="text-gray-500">{Strings.LOADING_IMAGE_DETAILS}</p>
+			<p class="text-muted-foreground">{Strings.LOADING_IMAGE_DETAILS}</p>
 		</div>
 	{:else if imageState.isError()}
-		<div class="rounded-xl border border-red-200 bg-red-50 p-6 text-red-700">
+		<div class="rounded-xl border border-destructive/30 bg-destructive/10 p-6 text-destructive">
 			<h3 class="font-bold">{Strings.ERROR}</h3>
 			<p>{imageState.error?.message}</p>
 		</div>

@@ -2,6 +2,7 @@
 	import '@fortawesome/fontawesome-free/css/all.min.css';
 	import '../app.css';
 
+	import { ModeWatcher } from 'mode-watcher';
 	import { setContext } from 'svelte';
 
 	import { resolve } from '$app/paths';
@@ -36,11 +37,12 @@
 
 <GoogleAnalytics />
 <GoogleAdsense />
+<ModeWatcher themeColors={{ light: '#ffffff', dark: '#161b22' }} />
 <svelte:head>
 	<meta name="app-version" content={App.__VERSION__} />
 </svelte:head>
 <div class="min-h-screen">
-	<Toaster theme="light" />
+	<Toaster />
 	<Navbar actions={navigationActions}>
 		{#snippet search()}
 			<PostSearchLauncher />

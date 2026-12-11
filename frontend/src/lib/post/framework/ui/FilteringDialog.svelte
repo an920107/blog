@@ -176,7 +176,7 @@
 			<Label for={id}>{Strings.KEYWORD}</Label>
 			<Tooltip delayDuration={300} disableCloseOnTriggerClick={true}>
 				<TooltipTrigger class="inline-flex cursor-help! items-center">
-					<i class="fa-solid fa-circle-info pt-0.5 text-[0.75rem] text-gray-500"></i>
+					<i class="fa-solid fa-circle-info pt-0.5 text-[0.75rem] text-muted-foreground"></i>
 				</TooltipTrigger>
 				<TooltipContent>{Strings.SEARCH_POST_HINT}</TooltipContent>
 			</Tooltip>
@@ -185,7 +185,7 @@
 			<Input
 				{id}
 				type="text"
-				class="px-4 py-2 text-base! placeholder:text-gray-500"
+				class="px-4 py-2 text-base! placeholder:text-muted-foreground"
 				placeholder={Strings.SEARCH_POST_PLACEHOLDER}
 				aria-invalid={formErrors.keyword !== undefined}
 				bind:value={formData.keyword}
@@ -218,10 +218,11 @@
 						{#if label}
 							<PostLabel {label} />
 						{:else}
-							<span class="text-base text-gray-500">{Strings.LABEL_SELECT_PLACEHOLDER}</span>
+							<span class="text-base text-muted-foreground">{Strings.LABEL_SELECT_PLACEHOLDER}</span
+							>
 						{/if}
 					{:else}
-						<span class="text-base text-gray-500">{Strings.LABEL_SELECT_PLACEHOLDER}</span>
+						<span class="text-base text-muted-foreground">{Strings.LABEL_SELECT_PLACEHOLDER}</span>
 					{/if}
 				</PopoverTrigger>
 				<PopoverContent class="p-0" align="start">
