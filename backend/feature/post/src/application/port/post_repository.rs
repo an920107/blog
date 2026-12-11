@@ -17,6 +17,8 @@ pub trait PostRepository: Send + Sync {
         is_published_only: bool,
         label_id: Option<i32>,
     ) -> Result<Vec<PostInfo>, PostError>;
+    async fn get_published_post_ids(&self) -> Result<Vec<i32>, PostError>;
+    async fn get_posts_by_ids(&self, ids: &[i32]) -> Result<Vec<Post>, PostError>;
     async fn get_post_by_id(&self, id: i32) -> Result<Post, PostError>;
     async fn create_post(&self, post: CreatePostParams) -> Result<i32, PostError>;
     async fn update_post(&self, id: i32, post: UpdatePostParams) -> Result<(), PostError>;

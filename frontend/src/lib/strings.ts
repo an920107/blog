@@ -134,6 +134,8 @@ export abstract class Strings {
 	static readonly PREVIEW_IMAGE_URL_OPTIONAL: string = 'Preview Image URL (optional)';
 	static readonly PUBLISHED_TIME: string = 'Published Time';
 	static readonly PUBLISHED_TIME_OPTIONAL: string = 'Published Time (optional)';
+	static readonly READ_FULL_POST: string = '閱讀全文';
+	static readonly RECOMMENDED_POSTS: string = '延伸閱讀';
 	static readonly RELATED_POSTS: string = 'Related Posts';
 	static readonly REMOVE: string = 'Remove';
 	static readonly RESOURCE_NOT_FOUND: string = 'Resource not found';

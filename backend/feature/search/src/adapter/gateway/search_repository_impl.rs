@@ -73,6 +73,17 @@ impl SearchRepository for SearchRepositoryImpl {
             .search_similar_posts(&query_vector, scope)
             .await
     }
+
+    async fn recommend_posts(
+        &self,
+        post_id: i32,
+        scope: &Option<Vec<i32>>,
+        limit: usize,
+    ) -> Result<Vec<i32>, SearchError> {
+        self.search_vector_db_service
+            .recommend_similar_posts(post_id, scope, limit)
+            .await
+    }
 }
 
 impl SearchRepositoryImpl {

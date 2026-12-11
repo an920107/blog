@@ -4,6 +4,7 @@ import type { PostInfo } from '$lib/post/domain/entity/postInfo';
 export interface PostRepository {
 	getAllPosts(showUnpublished: boolean, labelId?: number, keyword?: string): Promise<PostInfo[]>;
 	getPost(id: string | number): Promise<Post | null>;
+	getRelatedPosts(id: string | number, limit?: number): Promise<Post[]>;
 	createPostDraft(params: CreatePostDraftParams): Promise<Post>;
 	updatePost(id: number, params: UpdatePostParams): Promise<Post>;
 }

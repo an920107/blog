@@ -11,4 +11,10 @@ pub trait SearchRepository: Send + Sync {
         keyword: &str,
         scope: &Option<Vec<i32>>,
     ) -> Result<Vec<i32>, SearchError>;
+    async fn recommend_posts(
+        &self,
+        post_id: i32,
+        scope: &Option<Vec<i32>>,
+        limit: usize,
+    ) -> Result<Vec<i32>, SearchError>;
 }

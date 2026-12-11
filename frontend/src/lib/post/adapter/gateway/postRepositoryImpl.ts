@@ -1,5 +1,6 @@
 import { CreatePostRequestDto } from '$lib/post/adapter/gateway/dto/createPostRequestDto';
 import { PostListQueryDto } from '$lib/post/adapter/gateway/dto/postListQueryDto';
+import { RelatedPostsQueryDto } from '$lib/post/adapter/gateway/dto/relatedPostsQueryDto';
 import { UpdatePostRequestDto } from '$lib/post/adapter/gateway/dto/updatePostRequestDto';
 import type { PostApiService } from '$lib/post/adapter/port/postApiService';
 import type {
@@ -26,6 +27,12 @@ export class PostRepositoryImpl implements PostRepository {
 	async getPost(id: string | number): Promise<Post | null> {
 		const dto = await this.postApiService.getPost(id);
 		return dto?.toEntity() ?? null;
+	}
+
+	async getRelatedPosts(id: string | number, limit?: number): Promise<Post[]> {
+		const queryDto = new RelatedPostsQueryDto({ limit });
+		const responseDtos = await this.postApiService.getRelatedPosts(id, queryDto);
+		return responseDtos.map((dto) => dto.toEntity());
 	}
 
 	async createPostDraft(params: CreatePostDraftParams): Promise<Post> {

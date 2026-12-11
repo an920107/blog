@@ -2,6 +2,7 @@ import type { CreatePostRequestDto } from '$lib/post/adapter/gateway/dto/createP
 import { PostInfoResponseDto } from '$lib/post/adapter/gateway/dto/postInfoResponseDto';
 import type { PostListQueryDto } from '$lib/post/adapter/gateway/dto/postListQueryDto';
 import { PostResponseDto } from '$lib/post/adapter/gateway/dto/postResponseDto';
+import type { RelatedPostsQueryDto } from '$lib/post/adapter/gateway/dto/relatedPostsQueryDto';
 import type { UpdatePostRequestDto } from '$lib/post/adapter/gateway/dto/updatePostRequestDto';
 import type { PostApiService } from '$lib/post/adapter/port/postApiService';
 import { ApiClient } from '$lib/shared/framework/http/apiClient';
@@ -23,6 +24,27 @@ export class PostApiServiceImpl implements PostApiService {
 		return this.apiClient.getJsonOrNull(`post/${id}`, PostResponseDto.fromJson, [
 			HttpStatusCode.NOT_FOUND,
 		]);
+	}
+
+	async getRelatedPosts(
+		id: string | number,
+		searchParams: RelatedPostsQueryDto
+	): Promise<PostResponseDto[]> {
+		const query = searchParams.toSearchParams().toString();
+		const endpoint = query.length > 0 ? `post/${id}/related?${query}` : `post/${id}/related`;
+
+		const result = await this.apiClient.getJsonOrNull(
+			endpoint,
+			(json) => {
+				if (!Array.isArray(json)) {
+					throw new Error(`Expected an array response from ${endpoint}`);
+				}
+				return json.map(PostResponseDto.fromJson);
+			},
+			[HttpStatusCode.NOT_FOUND]
+		);
+
+		return result ?? [];
 	}
 
 	createPost(payload: CreatePostRequestDto): Promise<PostResponseDto> {

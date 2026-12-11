@@ -127,6 +127,59 @@ impl PostDbService for PostDbServiceImpl {
         Ok(ordered_posts)
     }
 
+    async fn get_published_post_ids(&self) -> Result<Vec<i32>, PostError> {
+        sqlx::query_scalar::<_, i32>(
+            r#"
+            SELECT id
+            FROM posts
+            WHERE deleted_time IS NULL AND published_time IS NOT NULL
+            "#,
+        )
+        .fetch_all(&self.db_pool)
+        .await
+        .map_err(|e| PostError::Unexpected(DatabaseError(e).into()))
+    }
+
+    async fn get_posts_by_ids(&self, ids: &[i32]) -> Result<Vec<PostDbModel>, PostError> {
+        if ids.is_empty() {
+            return Ok(vec![]);
+        }
+
+        let records = sqlx::query_as::<_, PostWithLabelRecord>(
+            r#"
+            SELECT
+                p.id AS post_id,
+                p.semantic_id,
+                p.title,
+                p.description,
+                p.preview_image_url,
+                p.content,
+                p.published_time,
+                p.updated_time,
+                l.id AS label_id,
+                l.name AS label_name,
+                l.color AS label_color
+            FROM
+                posts p
+            LEFT JOIN
+                post_labels pl ON p.id = pl.post_id
+            LEFT JOIN
+                labels l ON pl.label_id = l.id AND l.deleted_time IS NULL
+            WHERE
+                p.deleted_time IS NULL AND p.id = ANY($1)
+            ORDER BY
+                p.id, pl."order"
+            "#,
+        )
+        .bind(ids)
+        .fetch_all(&self.db_pool)
+        .await
+        .map_err(|e| PostError::Unexpected(DatabaseError(e).into()))?;
+
+        let mut posts_by_id = group_post_records(&records);
+        Ok(ids.iter().filter_map(|id| posts_by_id.remove(id)).collect())
+    }
+
     async fn get_post_by_id(&self, id: i32) -> Result<PostDbModel, PostError> {
         let mut query_builder = sqlx::QueryBuilder::new(
             r#"
@@ -166,42 +219,7 @@ impl PostDbService for PostDbServiceImpl {
             return Err(PostError::NotFound);
         }
 
-        let mut post_db_models_map = HashMap::<i32, PostDbModel>::new();
-
-        for record in &records {
-            let post = post_db_models_map
-                .entry(record.post_id)
-                .or_insert_with(|| PostDbModel {
-                    id: record.post_id,
-                    info: PostInfoDbModel {
-                        semantic_id: record.semantic_id.clone(),
-                        id: record.post_id,
-                        title: record.title.clone(),
-                        description: record.description.clone(),
-                        preview_image_url: record.preview_image_url.clone(),
-                        labels: Vec::new(),
-                        published_time: record.published_time,
-                        updated_time: record.updated_time,
-                    },
-                    content: record.content.clone(),
-                });
-
-            if let (Some(label_id), Some(label_name), Some(label_color)) = (
-                record.label_id,
-                record.label_name.clone(),
-                record.label_color,
-            ) {
-                post.info.labels.push(LabelDbModel {
-                    id: label_id,
-                    name: label_name,
-                    color: ColorDbModel {
-                        value: label_color as u32,
-                    },
-                });
-            }
-        }
-
-        let post = post_db_models_map.into_values().next();
+        let post = group_post_records(&records).into_values().next();
 
         match post {
             Some(v) => Ok(v),
@@ -447,4 +465,43 @@ impl PostDbService for PostDbServiceImpl {
 
         Ok(records.into_iter().collect())
     }
+}
+
+fn group_post_records(records: &[PostWithLabelRecord]) -> HashMap<i32, PostDbModel> {
+    let mut post_db_models_map = HashMap::<i32, PostDbModel>::new();
+
+    for record in records {
+        let post = post_db_models_map
+            .entry(record.post_id)
+            .or_insert_with(|| PostDbModel {
+                id: record.post_id,
+                info: PostInfoDbModel {
+                    semantic_id: record.semantic_id.clone(),
+                    id: record.post_id,
+                    title: record.title.clone(),
+                    description: record.description.clone(),
+                    preview_image_url: record.preview_image_url.clone(),
+                    labels: Vec::new(),
+                    published_time: record.published_time,
+                    updated_time: record.updated_time,
+                },
+                content: record.content.clone(),
+            });
+
+        if let (Some(label_id), Some(label_name), Some(label_color)) = (
+            record.label_id,
+            record.label_name.clone(),
+            record.label_color,
+        ) {
+            post.info.labels.push(LabelDbModel {
+                id: label_id,
+                name: label_name,
+                color: ColorDbModel {
+                    value: label_color as u32,
+                },
+            });
+        }
+    }
+
+    post_db_models_map
 }

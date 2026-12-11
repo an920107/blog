@@ -46,6 +46,19 @@ export function createMockFetch(realFetch: typeof fetch): typeof fetch {
 			return jsonResponse(listPosts(url.searchParams));
 		}
 
+		const relatedMatch = path.match(/^post\/([^/]+)\/related$/);
+		if (relatedMatch) {
+			const id = decodeURIComponent(relatedMatch[1]);
+			const post = mockPosts.find(
+				(candidate) => candidate.semantic_id === id || String(candidate.id) === id
+			);
+			if (!post) {
+				return jsonResponse({ message: `Post ${id} not found` }, 404);
+			}
+
+			return jsonResponse(recommendRelatedPosts(post, url.searchParams));
+		}
+
 		if (path.startsWith('post/')) {
 			const id = decodeURIComponent(path.slice('post/'.length));
 			const post = mockPosts.find(
@@ -87,4 +100,24 @@ function listPosts(searchParams: URLSearchParams): MockPostInfo[] {
 			return `${post.title} ${post.description}`.toLowerCase().includes(keyword);
 		})
 		.map((post) => toPostInfo(post));
+}
+
+function recommendRelatedPosts(
+	sourcePost: (typeof mockPosts)[number],
+	searchParams: URLSearchParams
+) {
+	const rawLimit = Number(searchParams.get('limit') ?? 3);
+	const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.trunc(rawLimit), 1), 10) : 3;
+	const sourceLabelIds = new Set(sourcePost.labels.map((label) => label.id));
+
+	return mockPosts
+		.filter((candidate) => candidate.id !== sourcePost.id && candidate.published_time !== null)
+		.map((candidate) => {
+			const sharedLabels = candidate.labels.filter((label) => sourceLabelIds.has(label.id)).length;
+			const publishedAt = Date.parse(candidate.published_time ?? '') || 0;
+			return { candidate, sharedLabels, publishedAt };
+		})
+		.sort((a, b) => b.sharedLabels - a.sharedLabels || b.publishedAt - a.publishedAt)
+		.slice(0, limit)
+		.map(({ candidate }) => toPostResponse(candidate));
 }

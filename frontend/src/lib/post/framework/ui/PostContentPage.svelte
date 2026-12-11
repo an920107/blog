@@ -1,17 +1,17 @@
 <script lang="ts">
-	/* eslint-disable svelte/no-navigation-without-resolve */
-
 	import { captureException } from '@sentry/sveltekit';
 	import { getContext, onDestroy, onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 
 	import { Environment } from '$lib/environment';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
 	import { Links } from '$lib/links';
 	import { PostLoadedStore } from '$lib/post/adapter/presenter/store/postLoadedStore';
+	import { RelatedPostsLoadedStore } from '$lib/post/adapter/presenter/store/relatedPostsLoadedStore';
 	import MarkdownRenderer, {
 		type HeadingItem,
 	} from '$lib/post/framework/ui/MarkdownRenderer.svelte';
+	import PostHeader from '$lib/post/framework/ui/PostHeader.svelte';
+	import RelatedPostsFeed from '$lib/post/framework/ui/RelatedPostsFeed.svelte';
 	import ShareButton from '$lib/post/framework/ui/ShareButton.svelte';
 	import { DrawerConfiguredStore } from '$lib/shared/adapter/presenter/store/drawerConfiguredStore';
 	import { cn } from '$lib/shared/framework/components/utils';
@@ -25,6 +25,10 @@
 	const pageLoadedstore = getContext<PostLoadedStore>(PostLoadedStore.name);
 	const pageLoadedstate = $derived($pageLoadedstore);
 	const { trigger: loadPost } = pageLoadedstore;
+
+	const relatedPostsStore = getContext<RelatedPostsLoadedStore>(RelatedPostsLoadedStore.name);
+	const relatedPostsState = $derived($relatedPostsStore);
+	const relatedPosts = $derived(relatedPostsState.data ?? []);
 
 	const drawerConfiguredStore = getContext<DrawerConfiguredStore>(DrawerConfiguredStore.name);
 	const drawerConfiguredState = $derived($drawerConfiguredStore);
@@ -79,12 +83,6 @@
 		}
 
 		activeHeadingId = currentHeadingId;
-	}
-
-	function getLabelFilteringUrl(labelId: number): URL {
-		const url = new URL('post', Environment.APP_BASE_URL);
-		url.searchParams.set('label_id', labelId.toString());
-		return url;
 	}
 
 	async function shareNatively() {
@@ -172,7 +170,9 @@
 			'md:max-w-lg min-[50rem]:max-w-xl min-[56rem]:max-w-2xl lg:max-w-3xl'
 		)}
 	>
-		{@render header()}
+		{#if postInfo}
+			<PostHeader {postInfo} actions={mediaShare} class="pt-9 md:pt-20" />
+		{/if}
 		<hr />
 		<MarkdownRenderer {content} onHeadingUpdate={(val) => (headings = val)} />
 	</article>
@@ -185,27 +185,13 @@
 	{/if}
 </div>
 
-{#snippet header()}
-	<div class="flex flex-col pt-9 md:pt-20">
-		<div class="mb-4 flex flex-row flex-wrap gap-2">
-			{#each postInfo?.labels ?? [] as label (label.id)}
-				<a
-					href={getLabelFilteringUrl(label.id).href}
-					class="not-prose"
-					title={Strings.LOOK_FOR_POSTS_WITH_SAME_LABEL}
-				>
-					<PostLabel {label} />
-				</a>
-			{/each}
+{#if relatedPosts.length > 0}
+	<div class="content-container pb-16">
+		<div class="max-w-screen md:max-w-lg min-[50rem]:max-w-xl min-[56rem]:max-w-2xl lg:max-w-3xl">
+			<RelatedPostsFeed posts={relatedPosts} />
 		</div>
-		<h1 class="text-3xl leading-tight font-bold text-heading sm:text-4xl md:text-5xl">
-			{postInfo?.title}
-		</h1>
-		<p>{postInfo?.description}</p>
-		<p class="text-muted-foreground">{postInfo?.publishedTime?.toLocalISODate()}</p>
-		{@render mediaShare()}
 	</div>
-{/snippet}
+{/if}
 
 {#snippet mediaShare()}
 	<div class="flex flex-row gap-2.5">

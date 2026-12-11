@@ -68,6 +68,10 @@ export class Container {
 		return this.post.createPostLoadedStore(initialData);
 	}
 
+	createRelatedPostsLoadedStore(initialData?: readonly PostViewModel[]) {
+		return this.post.createRelatedPostsLoadedStore(initialData);
+	}
+
 	createPostCreatedStore() {
 		return this.post.createPostCreatedStore();
 	}

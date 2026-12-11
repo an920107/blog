@@ -10,6 +10,7 @@ use image::{
 use crate::{
     adapter::{
         gateway::dto::{
+            post_db_model::PostDbModel,
             post_info_db_model::PostInfoDbModel,
             post_write_db_model::{CreatePostDbModel, UpdatePostDbModel},
         },
@@ -50,6 +51,19 @@ impl PostRepository for PostRepositoryImpl {
                     .into_iter()
                     .map(Into::into)
                     .collect::<Vec<PostInfo>>()
+            })
+    }
+
+    async fn get_published_post_ids(&self) -> Result<Vec<i32>, PostError> {
+        self.post_db_service.get_published_post_ids().await
+    }
+
+    async fn get_posts_by_ids(&self, ids: &[i32]) -> Result<Vec<Post>, PostError> {
+        self.post_db_service
+            .get_posts_by_ids(ids)
+            .await
+            .map(|db_models: Vec<PostDbModel>| {
+                db_models.into_iter().map(Into::into).collect::<Vec<Post>>()
             })
     }
 

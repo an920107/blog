@@ -16,9 +16,11 @@
 
 	const {
 		content,
+		maxBlocks,
 		onHeadingUpdate,
 	}: {
 		content: string;
+		maxBlocks?: number;
 		onHeadingUpdate?: (headings: HeadingItem[]) => void;
 	} = $props();
 
@@ -37,7 +39,30 @@
 		},
 	});
 	md.use(markdownitAttrs);
-	const parsedContent = $derived(md.render(content));
+
+	function renderMarkdown(rawContent: string, blockLimit?: number): string {
+		if (blockLimit === undefined || blockLimit <= 0) {
+			return md.render(rawContent);
+		}
+
+		const tokens = md.parse(rawContent, {});
+		const slicedTokens = [];
+		let blockCount = 0;
+
+		for (const token of tokens) {
+			slicedTokens.push(token);
+			if (token.level === 0 && token.nesting <= 0) {
+				blockCount += 1;
+				if (blockCount >= blockLimit) {
+					break;
+				}
+			}
+		}
+
+		return md.renderer.render(slicedTokens, md.options, {});
+	}
+
+	const parsedContent = $derived(renderMarkdown(content, maxBlocks));
 
 	/** Generates a URL-safe, human-readable anchor slug (falls back to `section`). */
 	function slugify(text: string): string {
@@ -51,6 +76,10 @@
 	}
 
 	const attachment: Attachment = (element) => {
+		if (!onHeadingUpdate) {
+			return;
+		}
+
 		const headings: HeadingItem[] = [];
 		const slugCounts: Record<string, number> = {};
 
@@ -65,7 +94,7 @@
 			headings.push({ id, text: h.textContent || '', level });
 		});
 
-		onHeadingUpdate?.(headings);
+		onHeadingUpdate(headings);
 	};
 </script>
 

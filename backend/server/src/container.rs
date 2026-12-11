@@ -54,6 +54,7 @@ use post::{
         get_all_post_info_use_case::GetAllPostInfoUseCaseImpl,
         get_post_by_id_use_case::GetFullPostUseCaseImpl,
         get_post_by_semantic_id_use_case::GetPostBySemanticIdUseCaseImpl,
+        get_related_posts_use_case::GetRelatedPostsUseCaseImpl,
         update_post_use_case::UpdatePostUseCaseImpl,
     },
     framework::db::post_db_service_impl::PostDbServiceImpl,
@@ -66,7 +67,9 @@ use search::{
         service::search_service_impl::SearchServiceImpl,
     },
     application::use_case::{
-        index_post_use_case::IndexPostUseCaseImpl, search_posts_use_case::SearchPostsUseCaseImpl,
+        index_post_use_case::IndexPostUseCaseImpl,
+        recommend_posts_use_case::RecommendPostsUseCaseImpl,
+        search_posts_use_case::SearchPostsUseCaseImpl,
     },
     framework::{
         cache::search_query_embedding_cache_redis_impl::SearchQueryEmbeddingCacheRedisImpl,
@@ -174,10 +177,13 @@ impl Container {
 
         let index_post_use_case = Arc::new(IndexPostUseCaseImpl::new(search_repository.clone()));
         let query_posts_use_case = Arc::new(SearchPostsUseCaseImpl::new(search_repository.clone()));
+        let recommend_posts_use_case =
+            Arc::new(RecommendPostsUseCaseImpl::new(search_repository.clone()));
 
         let search_service = Arc::new(SearchServiceImpl::new(
             index_post_use_case,
             query_posts_use_case,
+            recommend_posts_use_case,
         ));
 
         // Post
@@ -198,6 +204,11 @@ impl Container {
             post_repository.clone(),
             get_post_by_id_use_case.clone(),
         ));
+        let get_related_posts_use_case = Arc::new(GetRelatedPostsUseCaseImpl::new(
+            post_repository.clone(),
+            search_service.clone(),
+            image_repository.clone(),
+        ));
         let create_post_use_case = Arc::new(CreatePostUseCaseImpl::new(
             post_repository.clone(),
             label_repository.clone(),
@@ -213,6 +224,7 @@ impl Container {
             get_all_post_info_use_case,
             get_post_by_id_use_case,
             get_post_by_semantic_id_use_case,
+            get_related_posts_use_case,
             create_post_use_case,
             update_post_use_case,
         ));

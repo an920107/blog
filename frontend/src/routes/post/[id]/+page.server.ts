@@ -7,16 +7,20 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const { container } = locals;
 
-	const store = container.createPostLoadedStore();
-	const { trigger: loadPost } = store;
+	const postStore = container.createPostLoadedStore();
+	const relatedPostsStore = container.createRelatedPostsLoadedStore();
 
-	const state = await loadPost(params.id);
-	if (!state.data) {
+	const [postState, relatedPostsState] = await Promise.all([
+		postStore.trigger(params.id),
+		relatedPostsStore.trigger({ id: params.id }),
+	]);
+	if (!postState.data) {
 		error(404, { message: Strings.POST_NOT_FOUND });
 	}
 
 	return {
 		id: params.id,
-		dehydratedData: state.data.dehydrate(),
+		dehydratedData: postState.data.dehydrate(),
+		dehydratedRelatedPosts: (relatedPostsState.data ?? []).map((post) => post.dehydrate()),
 	};
 };

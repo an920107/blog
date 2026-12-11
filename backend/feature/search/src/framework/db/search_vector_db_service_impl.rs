@@ -5,8 +5,9 @@ use async_trait::async_trait;
 use qdrant_client::{
     Payload, Qdrant,
     qdrant::{
-        Condition, DeletePointsBuilder, Filter, PointStruct, QueryPointGroupsBuilder,
-        UpsertPointsBuilder, Value,
+        Condition, DeletePointsBuilder, Filter, PointGroup, PointId, PointStruct, Query,
+        QueryPointGroupsBuilder, RecommendInputBuilder, ScrollPointsBuilder, UpsertPointsBuilder,
+        Value,
     },
 };
 
@@ -86,16 +87,12 @@ impl SearchVectorDbService for SearchVectorDbServiceImpl {
         query_vector: &[f32],
         scope: &Option<Vec<i32>>,
     ) -> Result<Vec<i32>, SearchError> {
-        let filter = if let Some(scope) = scope {
-            if scope.is_empty() {
-                return Ok(vec![]);
-            }
-            Filter::all([Condition::matches(
-                KEY_POST_ID,
-                scope.iter().map(|id| *id as i64).collect::<Vec<_>>(),
-            )])
-        } else {
-            Filter::all([])
+        let Some(must_condition) = Self::build_scope_condition(scope) else {
+            return Ok(vec![]);
+        };
+        let filter = Filter {
+            must: must_condition,
+            ..Default::default()
         };
 
         let request = QueryPointGroupsBuilder::new(self.collection_name.clone(), KEY_POST_ID)
@@ -119,6 +116,112 @@ impl SearchVectorDbService for SearchVectorDbServiceImpl {
             )))?
             .groups;
 
+        Self::extract_post_ids_from_groups(groups)
+    }
+
+    async fn recommend_similar_posts(
+        &self,
+        post_id: i32,
+        scope: &Option<Vec<i32>>,
+        limit: usize,
+    ) -> Result<Vec<i32>, SearchError> {
+        if limit == 0 {
+            return Ok(vec![]);
+        }
+
+        let Some(must_conditions) = Self::build_scope_condition(scope) else {
+            return Ok(vec![]);
+        };
+
+        let point_ids = self.scroll_point_ids_by_post_id(post_id).await?;
+        if point_ids.is_empty() {
+            return Ok(vec![]);
+        }
+
+        let mut recommend_builder = RecommendInputBuilder::default();
+        for point_id in point_ids {
+            recommend_builder = recommend_builder.add_positive(point_id);
+        }
+        let query = Query::new_recommend(recommend_builder.build());
+
+        let filter = Filter {
+            must: must_conditions,
+            must_not: vec![Condition::matches(KEY_POST_ID, post_id as i64)],
+            ..Default::default()
+        };
+
+        let request = QueryPointGroupsBuilder::new(self.collection_name.clone(), KEY_POST_ID)
+            .query(query)
+            .with_payload(true)
+            .filter(filter)
+            .group_size(1u64)
+            .limit(limit as u64);
+
+        let response = self
+            .qdrant_client
+            .query_groups(request)
+            .await
+            .map_err(|e| SearchError::Unexpected(e.into()))?;
+
+        let groups = response
+            .result
+            .ok_or(SearchError::Unexpected(anyhow!(
+                "No result groups returned from Qdrant"
+            )))?
+            .groups;
+
+        Self::extract_post_ids_from_groups(groups)
+    }
+}
+
+impl SearchVectorDbServiceImpl {
+    fn build_scope_condition(scope: &Option<Vec<i32>>) -> Option<Vec<Condition>> {
+        match scope {
+            Some(scope) if scope.is_empty() => None,
+            Some(scope) => Some(vec![Condition::matches(
+                KEY_POST_ID,
+                scope.iter().map(|id| *id as i64).collect::<Vec<_>>(),
+            )]),
+            None => Some(vec![]),
+        }
+    }
+
+    async fn scroll_point_ids_by_post_id(&self, post_id: i32) -> Result<Vec<PointId>, SearchError> {
+        const SCROLL_BATCH_SIZE: u32 = 100;
+
+        let filter = Filter::all([Condition::matches(KEY_POST_ID, post_id as i64)]);
+        let mut point_ids = Vec::new();
+        let mut next_offset = None;
+
+        loop {
+            let mut request = ScrollPointsBuilder::new(self.collection_name.clone())
+                .filter(filter.clone())
+                .with_payload(false)
+                .with_vectors(false)
+                .limit(SCROLL_BATCH_SIZE);
+
+            if let Some(offset) = next_offset {
+                request = request.offset(offset);
+            }
+
+            let response = self
+                .qdrant_client
+                .scroll(request)
+                .await
+                .map_err(|e| SearchError::Unexpected(e.into()))?;
+
+            point_ids.extend(response.result.into_iter().filter_map(|point| point.id));
+
+            next_offset = response.next_page_offset;
+            if next_offset.is_none() {
+                break;
+            }
+        }
+
+        Ok(point_ids)
+    }
+
+    fn extract_post_ids_from_groups(groups: Vec<PointGroup>) -> Result<Vec<i32>, SearchError> {
         groups
             .into_iter()
             .map(|group| {

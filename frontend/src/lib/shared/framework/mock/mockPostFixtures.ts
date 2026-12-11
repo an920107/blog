@@ -68,29 +68,65 @@ const buildContent = (lead: string): string => `## 前言
 
 ${lead}
 
+在實際維護這個部落格專案的過程中，我們常常會發現很多看似微小的決定，最後都會反過來影響整個系統的可讀性與擴充性。這篇文章會從當初遇到的具體問題出發，一步一步拆解設計取捨、邊界劃分與驗證方式，讓後續回頭維護或交接時都能快速掌握脈絡。
+
+## 背景與動機
+
+早期的實作通常以「先把功能跑起來」為優先，很多邏輯會直接寫在元件或最外層的處理函式裡，短期內開發速度很快，但只要開始增加跨頁面共用、伺服器端預載或錯誤邊界處理，原本集中在單一檔案裡的程式碼就會迅速膨脹，每次修改都必須同時顧及好幾個地方的副作用。
+
+因此我們希望在不大規模推翻既有運作模式的前提下，透過漸進式重構建立清楚的邊界：把資料轉換、權限規則與外部服務依賴各自留在對應的層級內，同時保留足夠彈性的介面，讓本地開發時的 mock 資料與正式環境的 API 都能透過同一條執行路徑被完整測試。
+
 ## 準備工作
 
-這段是 mock 內容，用來確認文章頁的排版：標題層級、段落、清單、引言與程式碼區塊。
+這段是 mock 內容，用來確認文章頁的排版：標題層級、段落、清單、引言與程式碼區塊，以及推薦文章卡片在截斷高度與漸層遮罩下的實際閱讀視覺效果。
 
 ### 檢查清單
 
-- 標題與內文的間距
-- 清單項目的縮排
-- 程式碼區塊的水平滾動
+- 標題與內文的間距與閱讀節奏
+- 清單項目的縮排與多行文字對齊
+- 程式碼區塊的水平滾動與語法高亮
+- 深淺色主題下的文字對比與漸層遮罩融合度
+
+## 實作細節
+
+在調整資料流時，第一步是確認每一層只依賴比自己更內層的抽象，並且確保所有跨邊界的參數與回傳格式都有明確的型別定義。以下這段程式碼示範了如何封裝請求參數、執行批次查詢並整理回傳結果：
 
 \`\`\`ts
-const posts = await fetchPosts();
+export interface FetchPostsOptions {
+	showUnpublished: boolean;
+	labelId?: number;
+	keyword?: string;
+}
 
-console.log(posts.length);
+export async function loadPostSummaries(options: FetchPostsOptions) {
+	const params = new URLSearchParams();
+	if (options.labelId !== undefined) {
+		params.set('label_id', String(options.labelId));
+	}
+	if (options.keyword) {
+		params.set('keyword', options.keyword);
+	}
+
+	const response = await fetch(\`/api/post?\${params.toString()}\`);
+	const posts = await response.json();
+	console.log(\`Loaded \${posts.length} posts\`);
+	return posts;
+}
 \`\`\`
+
+當元件本身只需要透過 store 訂閱狀態變化，就不需要直接碰觸 URL 組裝或錯誤轉換的細節；相對地，伺服端載入函式也能重複利用相同的 use case 與 DTO 解析規則，避免前後端兩套邏輯各自漂移。
+
+## 效能與維護觀察
+
+在真實文章長度較長的情境下，除了首屏渲染速度之外，也需要注意文章尾端推薦清單的載入成本。若在伺服端就能一次取得主文章與最相關的幾篇推薦文章摘要，瀏覽器切換頁面時就不必再等待額外的 waterfall 請求；同時對預覽片段進行適當的區塊截斷，也能避免載入過多尚未閱讀的圖片或程式碼高亮節點。
 
 ### 引言
 
-> 這是一段用來確認引言樣式的假文字。
+> 好的架構不是為了追求抽象而抽象，而是讓下一次修改發生時，我們能精準知道該打開哪幾個檔案，並且有把握不會誤傷其他不相干的功能。
 
 ## 結語
 
-以上皆為 mock 資料，不會影響正式環境。
+以上皆為 mock 資料，用來提供接近真實長度的排版與推薦瀑布流預覽效果，不會影響正式環境。
 `;
 
 export const mockPosts: readonly MockPost[] = [
