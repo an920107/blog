@@ -5,11 +5,11 @@
 		"baseColor": "gray"
 	},
 	"aliases": {
-		"components": "$lib/common/framework/components",
-		"utils": "$lib/common/framework/components/utils",
-		"ui": "$lib/common/framework/components/ui",
-		"hooks": "$lib/common/framework/components/hooks",
-		"lib": "$lib"
+		"components": "#lib/common/framework/components",
+		"utils": "#lib/common/framework/components/utils",
+		"ui": "#lib/common/framework/components/ui",
+		"hooks": "#lib/common/framework/components/hooks",
+		"lib": "#lib"
 	},
 	"typescript": true,
 	"registry": "https://shadcn-svelte.com/registry"

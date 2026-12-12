@@ -1,4 +1,4 @@
-import { Environment } from '$lib/environment';
+import { Environment } from '#lib/environment.ts';
 
 export abstract class Links {
 	static readonly EXAMPLE: URL = new URL('https://example.com');

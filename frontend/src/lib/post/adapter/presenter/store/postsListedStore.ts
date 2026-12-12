@@ -1,6 +1,6 @@
-import { PostInfoViewModel } from '$lib/post/adapter/presenter/viewModel/postInfoViewModel';
-import type { GetAllPostsUseCase } from '$lib/post/application/useCase/getAllPostsUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
+import { PostInfoViewModel } from '#lib/post/adapter/presenter/viewModel/postInfoViewModel.ts';
+import type { GetAllPostsUseCase } from '#lib/post/application/useCase/getAllPostsUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
 
 interface PostsListedTriggerParams {
 	showUnpublished: boolean;

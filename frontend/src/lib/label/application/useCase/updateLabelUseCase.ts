@@ -1,8 +1,8 @@
 import type {
 	LabelRepository,
 	UpdateLabelParams,
-} from '$lib/label/application/port/labelRepository';
-import type { Label } from '$lib/label/domain/entity/label';
+} from '#lib/label/application/port/labelRepository.ts';
+import type { Label } from '#lib/label/domain/entity/label.ts';
 
 export class UpdateLabelUseCase {
 	constructor(private readonly labelRepository: LabelRepository) {}

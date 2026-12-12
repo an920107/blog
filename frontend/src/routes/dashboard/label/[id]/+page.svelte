@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { setContext } from 'svelte';
 
-	import { LabelLoadedStore } from '$lib/label/adapter/presenter/store/labelLoadedStore';
-	import { LabelUpdatedStore } from '$lib/label/adapter/presenter/store/labelUpdatedStore';
-	import { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-	import LabelContentDashboardPage from '$lib/label/framework/ui/LabelContentDashboardPage.svelte';
-	import { PostsListedStore } from '$lib/post/adapter/presenter/store/postsListedStore';
-	import { PostInfoViewModel } from '$lib/post/adapter/presenter/viewModel/postInfoViewModel';
-	import { getContainer } from '$lib/shared/framework/ui/containerContext';
+	import { LabelLoadedStore } from '#lib/label/adapter/presenter/store/labelLoadedStore.ts';
+	import { LabelUpdatedStore } from '#lib/label/adapter/presenter/store/labelUpdatedStore.ts';
+	import { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+	import LabelContentDashboardPage from '#lib/label/framework/ui/LabelContentDashboardPage.svelte';
+	import { PostsListedStore } from '#lib/post/adapter/presenter/store/postsListedStore.ts';
+	import { PostInfoViewModel } from '#lib/post/adapter/presenter/viewModel/postInfoViewModel.ts';
+	import { getContainer } from '#lib/shared/framework/ui/containerContext.ts';
 
 	import type { PageProps } from './$types';
 

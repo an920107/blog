@@ -1,7 +1,7 @@
 import { SitemapStream, streamToPromise } from 'sitemap';
 
-import type { PostPage } from '$lib/seo/domain/entity/postPage';
-import { listStaticSitePageUrls } from '$lib/seo/framework/site/staticSitePages';
+import type { PostPage } from '#lib/seo/domain/entity/postPage.ts';
+import { listStaticSitePageUrls } from '#lib/seo/framework/site/staticSitePages.ts';
 
 /**
  * Builds sitemap.xml from the published posts plus the static pages. Server-only: it pulls

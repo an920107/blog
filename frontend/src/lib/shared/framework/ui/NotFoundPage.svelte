@@ -1,6 +1,6 @@
 <script lang="ts">
-	import generateTitle from '$lib/shared/framework/ui/generateTitle';
-	import { Strings } from '$lib/strings';
+	import generateTitle from '#lib/shared/framework/ui/generateTitle.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	const { title } = $props();
 </script>

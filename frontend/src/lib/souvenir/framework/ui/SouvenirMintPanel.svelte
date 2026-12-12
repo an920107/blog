@@ -2,19 +2,19 @@
 	import { getContext, onDestroy, onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
 
-	import { Links } from '$lib/links';
-	import MarkdownRenderer from '$lib/post/framework/ui/MarkdownRenderer.svelte';
-	import { Button } from '$lib/shared/framework/components/ui/button';
-	import { EligibilityCheckedStore } from '$lib/souvenir/adapter/presenter/store/eligibilityCheckedStore';
-	import { NetworkSwitchedStore } from '$lib/souvenir/adapter/presenter/store/networkSwitchedStore';
-	import { SouvenirMintedStore } from '$lib/souvenir/adapter/presenter/store/souvenirMintedStore';
-	import { WalletConnectedStore } from '$lib/souvenir/adapter/presenter/store/walletConnectedStore';
-	import { WalletsDiscoveredStore } from '$lib/souvenir/adapter/presenter/store/walletsDiscoveredStore';
-	import type { MintReceiptViewModel } from '$lib/souvenir/adapter/presenter/viewModel/mintReceiptViewModel';
-	import { formatSouvenirError } from '$lib/souvenir/adapter/presenter/viewModel/souvenirErrorMessage';
-	import type { WalletConnectionViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletConnectionViewModel';
-	import type { WalletOptionViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletOptionViewModel';
-	import { Strings } from '$lib/strings';
+	import { Links } from '#lib/links.ts';
+	import MarkdownRenderer from '#lib/post/framework/ui/MarkdownRenderer.svelte';
+	import { Button } from '#lib/shared/framework/components/ui/button/index.ts';
+	import { EligibilityCheckedStore } from '#lib/souvenir/adapter/presenter/store/eligibilityCheckedStore.ts';
+	import { NetworkSwitchedStore } from '#lib/souvenir/adapter/presenter/store/networkSwitchedStore.ts';
+	import { SouvenirMintedStore } from '#lib/souvenir/adapter/presenter/store/souvenirMintedStore.ts';
+	import { WalletConnectedStore } from '#lib/souvenir/adapter/presenter/store/walletConnectedStore.ts';
+	import { WalletsDiscoveredStore } from '#lib/souvenir/adapter/presenter/store/walletsDiscoveredStore.ts';
+	import type { MintReceiptViewModel } from '#lib/souvenir/adapter/presenter/viewModel/mintReceiptViewModel.ts';
+	import { formatSouvenirError } from '#lib/souvenir/adapter/presenter/viewModel/souvenirErrorMessage.ts';
+	import type { WalletConnectionViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletConnectionViewModel.ts';
+	import type { WalletOptionViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletOptionViewModel.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	const walletsDiscoveredStore = getContext<WalletsDiscoveredStore>(WalletsDiscoveredStore.name);
 	const walletsDiscoveredState = $derived($walletsDiscoveredStore);

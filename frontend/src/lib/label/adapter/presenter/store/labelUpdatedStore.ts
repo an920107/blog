@@ -1,7 +1,7 @@
-import { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-import type { UpdateLabelParams } from '$lib/label/application/port/labelRepository';
-import type { UpdateLabelUseCase } from '$lib/label/application/useCase/updateLabelUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
+import { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+import type { UpdateLabelParams } from '#lib/label/application/port/labelRepository.ts';
+import type { UpdateLabelUseCase } from '#lib/label/application/useCase/updateLabelUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
 
 interface LabelUpdatedTriggerParams {
 	id: number;

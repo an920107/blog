@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { getContext, onMount } from 'svelte';
 
-	import { Environment } from '$lib/environment';
-	import { PostsListedStore } from '$lib/post/adapter/presenter/store/postsListedStore';
-	import PostPreview from '$lib/post/framework/ui/PostPreview.svelte';
-	import generateTitle from '$lib/shared/framework/ui/generateTitle';
-	import NotFoundPage from '$lib/shared/framework/ui/NotFoundPage.svelte';
-	import OpenGraph from '$lib/shared/framework/ui/OpenGraph.svelte';
-	import StructuredData from '$lib/shared/framework/ui/StructuredData.svelte';
-	import { Strings } from '$lib/strings';
+	import { Environment } from '#lib/environment.ts';
+	import { PostsListedStore } from '#lib/post/adapter/presenter/store/postsListedStore.ts';
+	import PostPreview from '#lib/post/framework/ui/PostPreview.svelte';
+	import generateTitle from '#lib/shared/framework/ui/generateTitle.ts';
+	import NotFoundPage from '#lib/shared/framework/ui/NotFoundPage.svelte';
+	import OpenGraph from '#lib/shared/framework/ui/OpenGraph.svelte';
+	import StructuredData from '#lib/shared/framework/ui/StructuredData.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	const { keyword, labelId }: { keyword?: string; labelId?: number } = $props();
 

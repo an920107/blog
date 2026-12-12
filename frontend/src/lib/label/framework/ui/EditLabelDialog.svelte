@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import type { LabelFormValues } from '$lib/label/application/validation/labelFormSchema';
+	import type { LabelFormValues } from '#lib/label/application/validation/labelFormSchema.ts';
 
 	export type EditLabelDialogFormParams = LabelFormValues;
 </script>
@@ -7,12 +7,12 @@
 <script lang="ts">
 	import z from 'zod';
 
-	import { ColorViewModel } from '$lib/label/adapter/presenter/viewModel/colorViewModel';
-	import { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-	import { labelFormSchema } from '$lib/label/application/validation/labelFormSchema';
-	import { Label as LabelEntity } from '$lib/label/domain/entity/label';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import { Button, buttonVariants } from '$lib/shared/framework/components/ui/button';
+	import { ColorViewModel } from '#lib/label/adapter/presenter/viewModel/colorViewModel.ts';
+	import { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+	import { labelFormSchema } from '#lib/label/application/validation/labelFormSchema.ts';
+	import { Label as LabelEntity } from '#lib/label/domain/entity/label.ts';
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import { Button, buttonVariants } from '#lib/shared/framework/components/ui/button/index.ts';
 	import {
 		Dialog,
 		DialogContent,
@@ -20,12 +20,12 @@
 		DialogHeader,
 		DialogTitle,
 		DialogTrigger,
-	} from '$lib/shared/framework/components/ui/dialog';
-	import Input from '$lib/shared/framework/components/ui/input/input.svelte';
-	import Label from '$lib/shared/framework/components/ui/label/label.svelte';
-	import InputError from '$lib/shared/framework/ui/InputError.svelte';
-	import RestoreButton from '$lib/shared/framework/ui/RestoreButton.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/shared/framework/components/ui/dialog/index.ts';
+	import Input from '#lib/shared/framework/components/ui/input/input.svelte';
+	import Label from '#lib/shared/framework/components/ui/label/label.svelte';
+	import InputError from '#lib/shared/framework/ui/InputError.svelte';
+	import RestoreButton from '#lib/shared/framework/ui/RestoreButton.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	type FormParams = EditLabelDialogFormParams;
 
@@ -105,9 +105,9 @@
 			<div class="me-auto">
 				<PostLabel label={previewLabel} />
 			</div>
-			<Button variant="outline" onclick={() => (open = false)} {disabled}
-				>{Strings.CANCEL_DIALOG}</Button
-			>
+			<Button variant="outline" onclick={() => (open = false)} {disabled}>
+				{Strings.CANCEL_DIALOG}
+			</Button>
 			<Button type="submit" form="create-label-form" {disabled}>{Strings.SUBMIT}</Button>
 		</DialogFooter>
 	</DialogContent>

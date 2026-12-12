@@ -1,4 +1,4 @@
-import { Strings } from '$lib/strings';
+import { Strings } from '#lib/strings.ts';
 
 export interface TermsDocument {
 	readonly pathname: string;

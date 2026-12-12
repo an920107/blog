@@ -1,6 +1,6 @@
-import { WalletAddressViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletAddressViewModel';
-import { WalletOptionViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletOptionViewModel';
-import type { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
+import { WalletAddressViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletAddressViewModel.ts';
+import { WalletOptionViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletOptionViewModel.ts';
+import type { WalletConnection } from '#lib/souvenir/domain/entity/walletConnection.ts';
 
 export class WalletConnectionViewModel {
 	readonly wallet: WalletOptionViewModel;

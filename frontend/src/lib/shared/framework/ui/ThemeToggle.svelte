@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { toggleMode } from 'mode-watcher';
 
-	import { cn } from '$lib/shared/framework/components/utils';
-	import { Strings } from '$lib/strings';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	const { class: className }: { class?: string } = $props();
 </script>

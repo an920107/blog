@@ -1,10 +1,10 @@
 import { type Readable, writable } from 'svelte/store';
 
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
-import { MintProgressViewModel } from '$lib/souvenir/adapter/presenter/viewModel/mintProgressViewModel';
-import { MintReceiptViewModel } from '$lib/souvenir/adapter/presenter/viewModel/mintReceiptViewModel';
-import type { MintSouvenirUseCase } from '$lib/souvenir/application/useCase/mintSouvenirUseCase';
-import type { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
+import { MintProgressViewModel } from '#lib/souvenir/adapter/presenter/viewModel/mintProgressViewModel.ts';
+import { MintReceiptViewModel } from '#lib/souvenir/adapter/presenter/viewModel/mintReceiptViewModel.ts';
+import type { MintSouvenirUseCase } from '#lib/souvenir/application/useCase/mintSouvenirUseCase.ts';
+import type { WalletConnection } from '#lib/souvenir/domain/entity/walletConnection.ts';
 
 export class SouvenirMintedStore extends BaseActionStore<MintReceiptViewModel, WalletConnection> {
 	private readonly progressState = writable<MintProgressViewModel>(MintProgressViewModel.idle());

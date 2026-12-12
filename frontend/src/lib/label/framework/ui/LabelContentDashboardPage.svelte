@@ -2,21 +2,21 @@
 	import { getContext, onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
 
-	import { resolve } from '$app/paths';
-	import { LabelLoadedStore } from '$lib/label/adapter/presenter/store/labelLoadedStore';
-	import { LabelUpdatedStore } from '$lib/label/adapter/presenter/store/labelUpdatedStore';
-	import { ColorViewModel } from '$lib/label/adapter/presenter/viewModel/colorViewModel';
-	import ColorCode from '$lib/label/framework/ui/ColorCode.svelte';
+	import { LabelLoadedStore } from '#lib/label/adapter/presenter/store/labelLoadedStore.ts';
+	import { LabelUpdatedStore } from '#lib/label/adapter/presenter/store/labelUpdatedStore.ts';
+	import { ColorViewModel } from '#lib/label/adapter/presenter/viewModel/colorViewModel.ts';
+	import ColorCode from '#lib/label/framework/ui/ColorCode.svelte';
 	import EditLabelDialog, {
 		type EditLabelDialogFormParams,
-	} from '$lib/label/framework/ui/EditLabelDialog.svelte';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import { PostsListedStore } from '$lib/post/adapter/presenter/store/postsListedStore';
-	import Table from '$lib/shared/framework/components/ui/table/table.svelte';
-	import TableBody from '$lib/shared/framework/components/ui/table/table-body.svelte';
-	import TableCell from '$lib/shared/framework/components/ui/table/table-cell.svelte';
-	import TableRow from '$lib/shared/framework/components/ui/table/table-row.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/label/framework/ui/EditLabelDialog.svelte';
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import { PostsListedStore } from '#lib/post/adapter/presenter/store/postsListedStore.ts';
+	import Table from '#lib/shared/framework/components/ui/table/table.svelte';
+	import TableBody from '#lib/shared/framework/components/ui/table/table-body.svelte';
+	import TableCell from '#lib/shared/framework/components/ui/table/table-cell.svelte';
+	import TableRow from '#lib/shared/framework/components/ui/table/table-row.svelte';
+	import { Strings } from '#lib/strings.ts';
+	import { resolve } from '$app/paths';
 
 	const { id }: { id: number } = $props();
 

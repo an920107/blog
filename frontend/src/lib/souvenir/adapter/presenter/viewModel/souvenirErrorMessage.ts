@@ -1,5 +1,5 @@
-import { SouvenirError, SouvenirErrorCode } from '$lib/souvenir/domain/error/souvenirError';
-import { Strings } from '$lib/strings';
+import { SouvenirError, SouvenirErrorCode } from '#lib/souvenir/domain/error/souvenirError.ts';
+import { Strings } from '#lib/strings.ts';
 
 export function formatSouvenirError(error: unknown): string {
 	if (!(error instanceof SouvenirError)) {

@@ -1,8 +1,8 @@
 import type {
 	CreatePostDraftParams,
 	PostRepository,
-} from '$lib/post/application/port/postRepository';
-import type { Post } from '$lib/post/domain/entity/post';
+} from '#lib/post/application/port/postRepository.ts';
+import type { Post } from '#lib/post/domain/entity/post.ts';
 
 export class CreatePostUseCase {
 	constructor(private readonly postRepository: PostRepository) {}

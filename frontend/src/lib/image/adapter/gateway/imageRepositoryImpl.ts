@@ -1,6 +1,6 @@
-import type { ImageApiService } from '$lib/image/adapter/port/imageApiService';
-import type { ImageRepository } from '$lib/image/application/port/imageRepository';
-import { ImageInfo } from '$lib/image/domain/entity/imageInfo';
+import type { ImageApiService } from '#lib/image/adapter/port/imageApiService.ts';
+import type { ImageRepository } from '#lib/image/application/port/imageRepository.ts';
+import { ImageInfo } from '#lib/image/domain/entity/imageInfo.ts';
 
 export class ImageRepositoryImpl implements ImageRepository {
 	constructor(private readonly imageApiService: ImageApiService) {}

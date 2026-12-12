@@ -1,4 +1,4 @@
-import { WalletOption } from '$lib/souvenir/domain/entity/walletOption';
+import { WalletOption } from '#lib/souvenir/domain/entity/walletOption.ts';
 
 export class WalletOptionDto {
 	readonly id: string;

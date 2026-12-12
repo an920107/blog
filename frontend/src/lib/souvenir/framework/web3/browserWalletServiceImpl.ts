@@ -1,24 +1,24 @@
-import { WalletOptionDto } from '$lib/souvenir/adapter/gateway/dto/walletOptionDto';
-import { WalletSessionDto } from '$lib/souvenir/adapter/gateway/dto/walletSessionDto';
+import { WalletOptionDto } from '#lib/souvenir/adapter/gateway/dto/walletOptionDto.ts';
+import { WalletSessionDto } from '#lib/souvenir/adapter/gateway/dto/walletSessionDto.ts';
 import type {
 	WalletProviderService,
 	WalletProviderSessionEvents,
-} from '$lib/souvenir/adapter/port/walletProviderService';
-import type { WalletDiscoveryHandle } from '$lib/souvenir/application/port/walletGateway';
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
-import { SouvenirError, SouvenirErrorCode } from '$lib/souvenir/domain/error/souvenirError';
+} from '#lib/souvenir/adapter/port/walletProviderService.ts';
+import type { WalletDiscoveryHandle } from '#lib/souvenir/application/port/walletGateway.ts';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
+import { SouvenirError, SouvenirErrorCode } from '#lib/souvenir/domain/error/souvenirError.ts';
 import {
 	hasProviderErrorCode,
 	isEip1193Provider,
 	isEip6963ProviderInfo,
 	parseChainId,
 	toChainIdHex,
-} from '$lib/souvenir/framework/web3/eip1193';
+} from '#lib/souvenir/framework/web3/eip1193.ts';
 import type {
 	DiscoveredWalletEntry,
 	WalletSessionRegistry,
-} from '$lib/souvenir/framework/web3/walletSessionRegistry';
-import { Strings } from '$lib/strings';
+} from '#lib/souvenir/framework/web3/walletSessionRegistry.ts';
+import { Strings } from '#lib/strings.ts';
 
 const FALLBACK_WALLET_ID = 'injected-fallback';
 

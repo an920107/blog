@@ -2,14 +2,14 @@
 	import { getContext } from 'svelte';
 	import { toast } from 'svelte-sonner';
 
-	import { ImageDeletedStore } from '$lib/image/adapter/presenter/store/imageDeletedStore';
-	import { ImagesListedStore } from '$lib/image/adapter/presenter/store/imagesListedStore';
-	import { ImageUploadedStore } from '$lib/image/adapter/presenter/store/imageUploadedStore';
-	import UploadImageDialog from '$lib/image/framework/ui/UploadImageDialog.svelte';
-	import { Button } from '$lib/shared/framework/components/ui/button';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import { copyToClipboard } from '$lib/shared/framework/ui/copyToClipboard';
-	import { Strings } from '$lib/strings';
+	import { ImageDeletedStore } from '#lib/image/adapter/presenter/store/imageDeletedStore.ts';
+	import { ImagesListedStore } from '#lib/image/adapter/presenter/store/imagesListedStore.ts';
+	import { ImageUploadedStore } from '#lib/image/adapter/presenter/store/imageUploadedStore.ts';
+	import UploadImageDialog from '#lib/image/framework/ui/UploadImageDialog.svelte';
+	import { Button } from '#lib/shared/framework/components/ui/button/index.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import { copyToClipboard } from '#lib/shared/framework/ui/copyToClipboard.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	const imageUploadedStore = getContext<ImageUploadedStore>(ImageUploadedStore.name);
 	const imageUploadedState = $derived($imageUploadedStore);

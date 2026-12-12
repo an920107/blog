@@ -283,7 +283,7 @@ theme switching is managed via `mode-watcher`.
 ### TypeScript and Svelte
 
 - Path aliases only: relative imports are rejected by ESLint
-  (`$lib/...` for library code). Import order is enforced by `simple-import-sort`.
+  (`#lib/...` for library code). Import order is enforced by `simple-import-sort`.
 - Formatting is Prettier with the Svelte and Tailwind plugins, configured in
   [`frontend/.prettierrc`](../frontend/.prettierrc): tabs, single quotes, 100 columns.
   `bun run lint` checks both Prettier and ESLint.

@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 
-	import { Environment } from '$lib/environment';
+	import { Environment } from '#lib/environment.ts';
 
 	onMount(() => {
 		const gaMeasurementId = Environment.GA_MEASUREMENT_ID;

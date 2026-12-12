@@ -4,19 +4,19 @@
 	import { captureException } from '@sentry/sveltekit';
 	import { toast } from 'svelte-sonner';
 
+	import type { FilteringDialogFormParams } from '#lib/post/framework/ui/FilteringDialog.svelte';
+	import { parsePostListSearchParams } from '#lib/post/framework/ui/postListSearchParams.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import { Strings } from '#lib/strings.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import type { FilteringDialogFormParams } from '$lib/post/framework/ui/FilteringDialog.svelte';
-	import { parsePostListSearchParams } from '$lib/post/framework/ui/postListSearchParams';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import { Strings } from '$lib/strings';
 
 	// The filtering dialog is lazily imported so its code (dialog/drawer/command,
 	// zod, …) stays out of the initial bundle of every page. It is prefetched on
 	// pointer/focus intent so the first open still feels instant.
 	let FilteringDialog:
-		typeof import('$lib/post/framework/ui/FilteringDialog.svelte').default | null = $state(null);
+		typeof import('#lib/post/framework/ui/FilteringDialog.svelte').default | null = $state(null);
 
 	let open = $state(false);
 
@@ -31,7 +31,7 @@
 		}
 
 		try {
-			const module = await import('$lib/post/framework/ui/FilteringDialog.svelte');
+			const module = await import('#lib/post/framework/ui/FilteringDialog.svelte');
 			FilteringDialog = module.default;
 			return true;
 		} catch (error) {
@@ -51,7 +51,7 @@
 	}
 
 	function handleSubmit(params: FilteringDialogFormParams) {
-		const url = new URL(resolve('/post'), page.url);
+		const url = new URL(resolve('/post'), page.url.href);
 
 		if (params.keyword) {
 			url.searchParams.set('keyword', params.keyword);
@@ -65,7 +65,7 @@
 			url.searchParams.delete('label_id');
 		}
 
-		goto(url, { keepFocus: true });
+		goto(url, { reset: false });
 	}
 </script>
 

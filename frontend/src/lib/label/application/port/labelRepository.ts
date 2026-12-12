@@ -1,5 +1,5 @@
-import type { Color } from '$lib/label/domain/entity/color';
-import type { Label } from '$lib/label/domain/entity/label';
+import type { Color } from '#lib/label/domain/entity/color.ts';
+import type { Label } from '#lib/label/domain/entity/label.ts';
 
 export interface LabelRepository {
 	getAllLabels(): Promise<Label[]>;

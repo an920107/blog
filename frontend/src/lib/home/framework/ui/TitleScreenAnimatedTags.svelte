@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 
-	import { Strings } from '$lib/strings';
+	import { Strings } from '#lib/strings.ts';
 
 	const tagsCollection = Strings.HOME_TAGS;
 

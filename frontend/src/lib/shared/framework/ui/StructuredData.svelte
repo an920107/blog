@@ -27,9 +27,9 @@
 </script>
 
 <script lang="ts">
-	import { Environment } from '$lib/environment';
-	import { Links } from '$lib/links';
-	import { Strings } from '$lib/strings';
+	import { Environment } from '#lib/environment.ts';
+	import { Links } from '#lib/links.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	/* eslint-disable svelte/no-at-html-tags */
 

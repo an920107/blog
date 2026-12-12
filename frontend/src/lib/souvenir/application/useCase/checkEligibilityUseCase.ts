@@ -1,8 +1,8 @@
-import type { SouvenirContractRepository } from '$lib/souvenir/application/port/souvenirContractRepository';
-import type { SouvenirContractSpec } from '$lib/souvenir/domain/entity/souvenirContractSpec';
-import type { SouvenirEligibility } from '$lib/souvenir/domain/entity/souvenirEligibility';
-import type { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
-import { SouvenirError, SouvenirErrorCode } from '$lib/souvenir/domain/error/souvenirError';
+import type { SouvenirContractRepository } from '#lib/souvenir/application/port/souvenirContractRepository.ts';
+import type { SouvenirContractSpec } from '#lib/souvenir/domain/entity/souvenirContractSpec.ts';
+import type { SouvenirEligibility } from '#lib/souvenir/domain/entity/souvenirEligibility.ts';
+import type { WalletConnection } from '#lib/souvenir/domain/entity/walletConnection.ts';
+import { SouvenirError, SouvenirErrorCode } from '#lib/souvenir/domain/error/souvenirError.ts';
 
 export class CheckEligibilityUseCase {
 	constructor(

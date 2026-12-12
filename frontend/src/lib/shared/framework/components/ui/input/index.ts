@@ -1,4 +1,4 @@
-import Root from '$lib/shared/framework/components/ui/input/input.svelte';
+import Root from '#lib/shared/framework/components/ui/input/input.svelte';
 
 export {
 	//

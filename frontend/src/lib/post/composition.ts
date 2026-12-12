@@ -1,19 +1,19 @@
-import { PostRepositoryImpl } from '$lib/post/adapter/gateway/postRepositoryImpl';
-import { PostCreatedStore } from '$lib/post/adapter/presenter/store/postCreatedStore';
-import { PostLoadedStore } from '$lib/post/adapter/presenter/store/postLoadedStore';
-import { PostsListedStore } from '$lib/post/adapter/presenter/store/postsListedStore';
-import { PostUpdatedStore } from '$lib/post/adapter/presenter/store/postUpdatedStore';
-import { RelatedPostsLoadedStore } from '$lib/post/adapter/presenter/store/relatedPostsLoadedStore';
-import type { PostInfoViewModel } from '$lib/post/adapter/presenter/viewModel/postInfoViewModel';
-import type { PostViewModel } from '$lib/post/adapter/presenter/viewModel/postViewModel';
-import type { PostRepository } from '$lib/post/application/port/postRepository';
-import { CreatePostUseCase } from '$lib/post/application/useCase/createPostUseCase';
-import { GetAllPostsUseCase } from '$lib/post/application/useCase/getAllPostsUseCase';
-import { GetPostUseCase } from '$lib/post/application/useCase/getPostUseCase';
-import { GetRelatedPostsUseCase } from '$lib/post/application/useCase/getRelatedPostsUseCase';
-import { UpdatePostUseCase } from '$lib/post/application/useCase/updatePostUseCase';
-import { PostApiServiceImpl } from '$lib/post/framework/api/postApiServiceImpl';
-import type { ApiClient } from '$lib/shared/framework/http/apiClient';
+import { PostRepositoryImpl } from '#lib/post/adapter/gateway/postRepositoryImpl.ts';
+import { PostCreatedStore } from '#lib/post/adapter/presenter/store/postCreatedStore.ts';
+import { PostLoadedStore } from '#lib/post/adapter/presenter/store/postLoadedStore.ts';
+import { PostsListedStore } from '#lib/post/adapter/presenter/store/postsListedStore.ts';
+import { PostUpdatedStore } from '#lib/post/adapter/presenter/store/postUpdatedStore.ts';
+import { RelatedPostsLoadedStore } from '#lib/post/adapter/presenter/store/relatedPostsLoadedStore.ts';
+import type { PostInfoViewModel } from '#lib/post/adapter/presenter/viewModel/postInfoViewModel.ts';
+import type { PostViewModel } from '#lib/post/adapter/presenter/viewModel/postViewModel.ts';
+import type { PostRepository } from '#lib/post/application/port/postRepository.ts';
+import { CreatePostUseCase } from '#lib/post/application/useCase/createPostUseCase.ts';
+import { GetAllPostsUseCase } from '#lib/post/application/useCase/getAllPostsUseCase.ts';
+import { GetPostUseCase } from '#lib/post/application/useCase/getPostUseCase.ts';
+import { GetRelatedPostsUseCase } from '#lib/post/application/useCase/getRelatedPostsUseCase.ts';
+import { UpdatePostUseCase } from '#lib/post/application/useCase/updatePostUseCase.ts';
+import { PostApiServiceImpl } from '#lib/post/framework/api/postApiServiceImpl.ts';
+import type { ApiClient } from '#lib/shared/framework/http/apiClient.ts';
 
 export function createPostModule(apiClient: ApiClient) {
 	const apiService = new PostApiServiceImpl(apiClient);

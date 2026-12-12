@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { setContext } from 'svelte';
 
-	import { ImageLoadedStore } from '$lib/image/adapter/presenter/store/imageLoadedStore';
-	import { ImageInfoViewModel } from '$lib/image/adapter/presenter/viewModel/imageInfoViewModel';
-	import ImageDetailDashboardPage from '$lib/image/framework/ui/ImageDetailDashboardPage.svelte';
-	import { getContainer } from '$lib/shared/framework/ui/containerContext';
+	import { ImageLoadedStore } from '#lib/image/adapter/presenter/store/imageLoadedStore.ts';
+	import { ImageInfoViewModel } from '#lib/image/adapter/presenter/viewModel/imageInfoViewModel.ts';
+	import ImageDetailDashboardPage from '#lib/image/framework/ui/ImageDetailDashboardPage.svelte';
+	import { getContainer } from '#lib/shared/framework/ui/containerContext.ts';
 
 	import type { PageProps } from './$types';
 

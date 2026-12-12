@@ -1,11 +1,11 @@
-import { Environment } from '$lib/environment';
+import { Environment } from '#lib/environment.ts';
 import {
 	mockLabels,
 	type MockPostInfo,
 	mockPosts,
 	toPostInfo,
 	toPostResponse,
-} from '$lib/shared/framework/mock/mockPostFixtures';
+} from '#lib/shared/framework/mock/mockPostFixtures.ts';
 
 const jsonResponse = (body: unknown, status = 200): Response =>
 	new Response(JSON.stringify(body), {
@@ -22,7 +22,10 @@ export function createMockFetch(realFetch: typeof fetch): typeof fetch {
 	const apiBaseUrl = new URL(Environment.API_BASE_URL);
 	const apiBasePath = apiBaseUrl.pathname.replace(/\/+$/, '');
 
-	return async (input, init) => {
+	const mockFetch = async (
+		input: Parameters<typeof fetch>[0],
+		init?: Parameters<typeof fetch>[1]
+	): Promise<Response> => {
 		const rawUrl = input instanceof Request ? input.url : input.toString();
 		const url = new URL(rawUrl, Environment.APP_BASE_URL);
 
@@ -81,6 +84,8 @@ export function createMockFetch(realFetch: typeof fetch): typeof fetch {
 
 		return jsonResponse({ message: `The mock API does not handle /${path}` }, 501);
 	};
+
+	return Object.assign(mockFetch, { preconnect: realFetch.preconnect });
 }
 
 function listPosts(searchParams: URLSearchParams): MockPostInfo[] {

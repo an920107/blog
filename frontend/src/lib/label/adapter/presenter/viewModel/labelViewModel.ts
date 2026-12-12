@@ -1,8 +1,8 @@
 import {
 	ColorViewModel,
 	type DehydratedColorProps,
-} from '$lib/label/adapter/presenter/viewModel/colorViewModel';
-import type { Label } from '$lib/label/domain/entity/label';
+} from '#lib/label/adapter/presenter/viewModel/colorViewModel.ts';
+import type { Label } from '#lib/label/domain/entity/label.ts';
 
 export class LabelViewModel {
 	readonly id: number;

@@ -1,6 +1,6 @@
-import type { WalletOptionDto } from '$lib/souvenir/adapter/gateway/dto/walletOptionDto';
-import { type HexAddress, WalletAddress } from '$lib/souvenir/domain/entity/walletAddress';
-import { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
+import type { WalletOptionDto } from '#lib/souvenir/adapter/gateway/dto/walletOptionDto.ts';
+import { type HexAddress, WalletAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
+import { WalletConnection } from '#lib/souvenir/domain/entity/walletConnection.ts';
 
 export class WalletSessionDto {
 	readonly wallet: WalletOptionDto;

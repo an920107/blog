@@ -1,9 +1,9 @@
 import { captureException } from '@sentry/sveltekit';
 import { get, type Readable, type Writable, writable } from 'svelte/store';
 
-import type { ActionStore } from '$lib/shared/adapter/presenter/actionStore';
-import { AsyncState } from '$lib/shared/adapter/presenter/asyncState';
-import { Strings } from '$lib/strings';
+import type { ActionStore } from '#lib/shared/adapter/presenter/actionStore.ts';
+import { AsyncState } from '#lib/shared/adapter/presenter/asyncState.ts';
+import { Strings } from '#lib/strings.ts';
 
 /**
  * Shared implementation for stores that run a use case and expose the result as

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Links } from '$lib/links';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import { Strings } from '$lib/strings';
+	import { Links } from '#lib/links.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	let imageSrc = $state(Links.SOUVENIR_IMAGE.href);
 	let usingFallback = $state(false);

@@ -1,7 +1,7 @@
 import { LinkPreview as HoverCardPrimitive } from 'bits-ui';
 
-import Content from '$lib/shared/framework/components/ui/hover-card/hover-card-content.svelte';
-import Trigger from '$lib/shared/framework/components/ui/hover-card/hover-card-trigger.svelte';
+import Content from '#lib/shared/framework/components/ui/hover-card/hover-card-content.svelte';
+import Trigger from '#lib/shared/framework/components/ui/hover-card/hover-card-trigger.svelte';
 
 const Root = HoverCardPrimitive.Root;
 

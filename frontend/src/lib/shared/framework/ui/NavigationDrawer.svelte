@@ -2,9 +2,9 @@
 	import { getContext } from 'svelte';
 	import { fade, scale } from 'svelte/transition';
 
-	import { DrawerConfiguredStore } from '$lib/shared/adapter/presenter/store/drawerConfiguredStore';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import { Strings } from '$lib/strings';
+	import { DrawerConfiguredStore } from '#lib/shared/adapter/presenter/store/drawerConfiguredStore.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	const drawerConfiguredStore = getContext<DrawerConfiguredStore>(DrawerConfiguredStore.name);
 	const drawerConfiguredState = $derived($drawerConfiguredStore);

@@ -1,14 +1,12 @@
 import * as Sentry from '@sentry/sveltekit';
-import type { Handle } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
+import { type Handle, sequence } from '@sveltejs/kit/hooks';
 
-import { Container } from '$lib/container';
-import { Environment } from '$lib/environment';
+import { Container } from '#lib/container.ts';
+import { Environment } from '#lib/environment.ts';
 
 Sentry.init({
 	dsn: Environment.SENTRY_DSN,
 	tracesSampleRate: 1,
-	enableLogs: true,
 	release: App.__VERSION__,
 	environment: process.env.NODE_ENV || 'development',
 });

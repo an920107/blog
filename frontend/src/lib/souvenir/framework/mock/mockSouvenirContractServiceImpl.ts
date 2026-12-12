@@ -1,10 +1,10 @@
-import { MintReceiptDto } from '$lib/souvenir/adapter/gateway/dto/mintReceiptDto';
-import { SouvenirEligibilityDto } from '$lib/souvenir/adapter/gateway/dto/souvenirEligibilityDto';
-import type { SouvenirContractService } from '$lib/souvenir/adapter/port/souvenirContractService';
-import type { MintProgressObserver } from '$lib/souvenir/application/port/souvenirContractRepository';
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
-import { SouvenirError, SouvenirErrorCode } from '$lib/souvenir/domain/error/souvenirError';
-import type { MockSouvenirScenario } from '$lib/souvenir/framework/mock/mockSouvenirScenario';
+import { MintReceiptDto } from '#lib/souvenir/adapter/gateway/dto/mintReceiptDto.ts';
+import { SouvenirEligibilityDto } from '#lib/souvenir/adapter/gateway/dto/souvenirEligibilityDto.ts';
+import type { SouvenirContractService } from '#lib/souvenir/adapter/port/souvenirContractService.ts';
+import type { MintProgressObserver } from '#lib/souvenir/application/port/souvenirContractRepository.ts';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
+import { SouvenirError, SouvenirErrorCode } from '#lib/souvenir/domain/error/souvenirError.ts';
+import type { MockSouvenirScenario } from '#lib/souvenir/framework/mock/mockSouvenirScenario.ts';
 
 const MOCK_TX_HASH: HexAddress =
 	'0xabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd';

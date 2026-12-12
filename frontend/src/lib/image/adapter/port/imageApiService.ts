@@ -1,4 +1,4 @@
-import type { ImageInfoResponseDto } from '$lib/image/adapter/gateway/dto/imageInfoResponseDto';
+import type { ImageInfoResponseDto } from '#lib/image/adapter/gateway/dto/imageInfoResponseDto.ts';
 
 export interface ImageApiService {
 	uploadImage(file: File): Promise<ImageInfoResponseDto>;

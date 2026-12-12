@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 
-import { Strings } from '$lib/strings';
-import { TERMS_DOCUMENTS } from '$lib/terms/framework/termsDocuments';
+import { Strings } from '#lib/strings.ts';
+import { TERMS_DOCUMENTS } from '#lib/terms/framework/termsDocuments.ts';
 
 import type { PageLoad } from './$types';
 

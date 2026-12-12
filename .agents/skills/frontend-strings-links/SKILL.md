@@ -11,11 +11,11 @@ components. They belong in two central files:
 - `frontend/src/lib/strings.ts` — every user-facing string.
 - `frontend/src/lib/links.ts` — every constant URL / link.
 
-Components reference them through the `$lib` alias:
+Components reference them through the `#lib` alias:
 
 ```ts
-import { Strings } from '$lib/strings';
-import { Links } from '$lib/links';
+import { Strings } from '#lib/strings.ts';
+import { Links } from '#lib/links.ts';
 ```
 
 ## When to add to `Strings`
@@ -73,7 +73,7 @@ static readonly FACEBOOK_SHARE: (target: URL) => URL = (target: URL) => {
 Build query strings with `URL` + `searchParams` (never manual concatenation) so
 values are encoded correctly.
 
-Values that depend on configuration come from `Environment` (`$lib/environment`).
+Values that depend on configuration come from `Environment` (`#lib/environment.ts`).
 Internal app routes are navigated with `resolve()` from `$app/paths`, not stored
 in `Links`.
 
@@ -81,8 +81,8 @@ in `Links`.
 
 ```svelte
 <script lang="ts">
-	import { Links } from '$lib/links';
-	import { Strings } from '$lib/strings';
+	import { Links } from '#lib/links.ts';
+	import { Strings } from '#lib/strings.ts';
 </script>
 
 <a href={Links.EMAIL.href} rel="external" aria-label={Strings.SHARE_TO_EMAIL}>

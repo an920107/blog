@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 
-	import { Button } from '$lib/shared/framework/components/ui/button';
+	import { Button } from '#lib/shared/framework/components/ui/button/index.ts';
 
 	const {
 		for: htmlFor,

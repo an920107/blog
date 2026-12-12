@@ -1,4 +1,4 @@
-import type { WalletOption } from '$lib/souvenir/domain/entity/walletOption';
+import type { WalletOption } from '#lib/souvenir/domain/entity/walletOption.ts';
 
 export class WalletOptionViewModel {
 	readonly id: string;

@@ -1,11 +1,11 @@
-import type { SouvenirContractService } from '$lib/souvenir/adapter/port/souvenirContractService';
+import type { SouvenirContractService } from '#lib/souvenir/adapter/port/souvenirContractService.ts';
 import type {
 	MintProgressObserver,
 	SouvenirContractRepository,
-} from '$lib/souvenir/application/port/souvenirContractRepository';
-import type { MintReceipt } from '$lib/souvenir/domain/entity/mintReceipt';
-import type { SouvenirEligibility } from '$lib/souvenir/domain/entity/souvenirEligibility';
-import type { WalletAddress } from '$lib/souvenir/domain/entity/walletAddress';
+} from '#lib/souvenir/application/port/souvenirContractRepository.ts';
+import type { MintReceipt } from '#lib/souvenir/domain/entity/mintReceipt.ts';
+import type { SouvenirEligibility } from '#lib/souvenir/domain/entity/souvenirEligibility.ts';
+import type { WalletAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
 
 export class SouvenirContractRepositoryImpl implements SouvenirContractRepository {
 	constructor(private readonly souvenirContractService: SouvenirContractService) {}

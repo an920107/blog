@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import type { PostFormValues } from '$lib/post/application/validation/postFormSchema';
+	import type { PostFormValues } from '#lib/post/application/validation/postFormSchema.ts';
 
 	export type EditPostDialogFormParams = PostFormValues;
 </script>
@@ -8,20 +8,20 @@
 	import { getContext, onMount, tick } from 'svelte';
 	import z from 'zod';
 
-	import { LabelsListedStore } from '$lib/label/adapter/presenter/store/labelsListedStore';
-	import { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import { Links } from '$lib/links';
-	import { postFormSchema } from '$lib/post/application/validation/postFormSchema';
-	import { EnhancedDate } from '$lib/shared/adapter/presenter/enhancedDate';
-	import { Button, buttonVariants } from '$lib/shared/framework/components/ui/button';
+	import { LabelsListedStore } from '#lib/label/adapter/presenter/store/labelsListedStore.ts';
+	import { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import { Links } from '#lib/links.ts';
+	import { postFormSchema } from '#lib/post/application/validation/postFormSchema.ts';
+	import { EnhancedDate } from '#lib/shared/adapter/presenter/enhancedDate.ts';
+	import { Button, buttonVariants } from '#lib/shared/framework/components/ui/button/index.ts';
 	import {
 		Command,
 		CommandGroup,
 		CommandInput,
 		CommandItem,
 		CommandList,
-	} from '$lib/shared/framework/components/ui/command';
+	} from '#lib/shared/framework/components/ui/command/index.ts';
 	import {
 		Dialog,
 		DialogContent,
@@ -29,19 +29,19 @@
 		DialogHeader,
 		DialogTitle,
 		DialogTrigger,
-	} from '$lib/shared/framework/components/ui/dialog';
-	import Input from '$lib/shared/framework/components/ui/input/input.svelte';
-	import Label from '$lib/shared/framework/components/ui/label/label.svelte';
+	} from '#lib/shared/framework/components/ui/dialog/index.ts';
+	import Input from '#lib/shared/framework/components/ui/input/input.svelte';
+	import Label from '#lib/shared/framework/components/ui/label/label.svelte';
 	import {
 		Popover,
 		PopoverContent,
 		PopoverTrigger,
-	} from '$lib/shared/framework/components/ui/popover';
-	import Textarea from '$lib/shared/framework/components/ui/textarea/textarea.svelte';
-	import InputEnabledToggle from '$lib/shared/framework/ui/InputEnabledToggle.svelte';
-	import InputError from '$lib/shared/framework/ui/InputError.svelte';
-	import RestoreButton from '$lib/shared/framework/ui/RestoreButton.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/shared/framework/components/ui/popover/index.ts';
+	import Textarea from '#lib/shared/framework/components/ui/textarea/textarea.svelte';
+	import InputEnabledToggle from '#lib/shared/framework/ui/InputEnabledToggle.svelte';
+	import InputError from '#lib/shared/framework/ui/InputError.svelte';
+	import RestoreButton from '#lib/shared/framework/ui/RestoreButton.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	type FormParams = EditPostDialogFormParams;
 
@@ -187,9 +187,9 @@
 		</form>
 
 		<DialogFooter class="mt-6">
-			<Button variant="outline" onclick={() => (open = false)} {disabled}
-				>{Strings.CANCEL_DIALOG}</Button
-			>
+			<Button variant="outline" onclick={() => (open = false)} {disabled}>
+				{Strings.CANCEL_DIALOG}
+			</Button>
 			<Button type="submit" form="create-post-form" {disabled}>{Strings.SUBMIT}</Button>
 		</DialogFooter>
 	</DialogContent>

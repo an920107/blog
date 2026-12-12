@@ -8,9 +8,6 @@ import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import ts from 'typescript-eslint';
 
-// eslint-disable-next-line no-restricted-imports
-import svelteConfig from './svelte.config.js';
-
 const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
 export default ts.config(
@@ -39,7 +36,7 @@ export default ts.config(
 						{
 							group: ['./*', '!./$types', '../*'],
 							message:
-								'Relative imports are not allowed. Please use path aliases (e.g., $lib/...) instead.',
+								'Relative imports are not allowed. Please use path aliases (e.g., #lib/...) instead.',
 						},
 					],
 				},
@@ -60,7 +57,7 @@ export default ts.config(
 						{
 							group: ['./*', '../*', '!./$types', '!**/*.css'],
 							message:
-								'Relative imports are not allowed. Please use path aliases (e.g., $lib/...) instead.',
+								'Relative imports are not allowed. Please use path aliases (e.g., #lib/...) instead.',
 						},
 					],
 				},
@@ -71,7 +68,6 @@ export default ts.config(
 				projectService: true,
 				extraFileExtensions: ['.svelte'],
 				parser: ts.parser,
-				svelteConfig,
 			},
 		},
 	}

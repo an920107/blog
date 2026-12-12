@@ -1,8 +1,8 @@
 import {
 	type DehydratedPostInfoProps,
 	PostInfoViewModel,
-} from '$lib/post/adapter/presenter/viewModel/postInfoViewModel';
-import type { Post } from '$lib/post/domain/entity/post';
+} from '#lib/post/adapter/presenter/viewModel/postInfoViewModel.ts';
+import type { Post } from '#lib/post/domain/entity/post.ts';
 
 export class PostViewModel {
 	id: number;

@@ -2,20 +2,20 @@
 	import { getContext, onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
 
-	import { resolve } from '$app/paths';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import { PostCreatedStore } from '$lib/post/adapter/presenter/store/postCreatedStore';
-	import { PostsListedStore } from '$lib/post/adapter/presenter/store/postsListedStore';
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import { PostCreatedStore } from '#lib/post/adapter/presenter/store/postCreatedStore.ts';
+	import { PostsListedStore } from '#lib/post/adapter/presenter/store/postsListedStore.ts';
 	import EditPostDialog, {
 		type EditPostDialogFormParams,
-	} from '$lib/post/framework/ui/EditPostDialog.svelte';
-	import Table from '$lib/shared/framework/components/ui/table/table.svelte';
-	import TableBody from '$lib/shared/framework/components/ui/table/table-body.svelte';
-	import TableCell from '$lib/shared/framework/components/ui/table/table-cell.svelte';
-	import TableHead from '$lib/shared/framework/components/ui/table/table-head.svelte';
-	import TableHeader from '$lib/shared/framework/components/ui/table/table-header.svelte';
-	import TableRow from '$lib/shared/framework/components/ui/table/table-row.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/post/framework/ui/EditPostDialog.svelte';
+	import Table from '#lib/shared/framework/components/ui/table/table.svelte';
+	import TableBody from '#lib/shared/framework/components/ui/table/table-body.svelte';
+	import TableCell from '#lib/shared/framework/components/ui/table/table-cell.svelte';
+	import TableHead from '#lib/shared/framework/components/ui/table/table-head.svelte';
+	import TableHeader from '#lib/shared/framework/components/ui/table/table-header.svelte';
+	import TableRow from '#lib/shared/framework/components/ui/table/table-row.svelte';
+	import { Strings } from '#lib/strings.ts';
+	import { resolve } from '$app/paths';
 
 	const postCreatedStore = getContext<PostCreatedStore>(PostCreatedStore.name);
 	const postCreatedState = $derived($postCreatedStore);
@@ -73,8 +73,10 @@
 					<TableHead>
 						<a
 							href={resolve('/dashboard/post/[id]', { id: postInfo.id.toString() })}
-							class="underline">{postInfo.id}</a
+							class="underline"
 						>
+							{postInfo.id}
+						</a>
 					</TableHead>
 					<TableCell>
 						<span class="text-wrap">{postInfo.semanticId}</span>

@@ -1,8 +1,8 @@
 import { writable } from 'svelte/store';
 
-import type { ActionStore } from '$lib/shared/adapter/presenter/actionStore';
-import { AsyncState } from '$lib/shared/adapter/presenter/asyncState';
-import { DrawerViewModel } from '$lib/shared/adapter/presenter/viewModel/drawerViewModel';
+import type { ActionStore } from '#lib/shared/adapter/presenter/actionStore.ts';
+import { AsyncState } from '#lib/shared/adapter/presenter/asyncState.ts';
+import { DrawerViewModel } from '#lib/shared/adapter/presenter/viewModel/drawerViewModel.ts';
 
 type DrawerState = AsyncState<DrawerViewModel>;
 

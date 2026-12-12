@@ -1,4 +1,4 @@
-import type { HttpClient } from '$lib/shared/adapter/port/httpClient';
+import type { HttpClient } from '#lib/shared/adapter/port/httpClient.ts';
 
 /**
  * `HttpClient` backed by any `fetch`-compatible function. On the server this

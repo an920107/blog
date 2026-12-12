@@ -1,5 +1,5 @@
-import type { WalletOptionDto } from '$lib/souvenir/adapter/gateway/dto/walletOptionDto';
-import type { Eip1193Provider } from '$lib/souvenir/framework/web3/eip1193';
+import type { WalletOptionDto } from '#lib/souvenir/adapter/gateway/dto/walletOptionDto.ts';
+import type { Eip1193Provider } from '#lib/souvenir/framework/web3/eip1193.ts';
 
 export interface DiscoveredWalletEntry {
 	dto: WalletOptionDto;

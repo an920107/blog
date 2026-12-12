@@ -15,7 +15,7 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /temp/dev/node_modules ./node_modules
 COPY package.json bun.lock ./
-COPY svelte.config.js vite.config.ts tsconfig.json tailwind.config.js ./
+COPY vite.config.ts tsconfig.json tailwind.config.js ./
 COPY src ./src
 COPY static ./static
 RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN \
@@ -29,6 +29,6 @@ COPY --from=builder /app/build ./build
 COPY --from=builder /app/package.json ./
 EXPOSE 3000
 ENV NODE_ENV=production
-ENV HOSTNAME=0.0.0.0
+ENV HOST=0.0.0.0
 ENV PORT=3000
 CMD ["bun", "run", "build/index.js"]

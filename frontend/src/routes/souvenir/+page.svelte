@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { setContext } from 'svelte';
 
-	import { getContainer } from '$lib/shared/framework/ui/containerContext';
-	import { EligibilityCheckedStore } from '$lib/souvenir/adapter/presenter/store/eligibilityCheckedStore';
-	import { NetworkSwitchedStore } from '$lib/souvenir/adapter/presenter/store/networkSwitchedStore';
-	import { SouvenirMintedStore } from '$lib/souvenir/adapter/presenter/store/souvenirMintedStore';
-	import { WalletConnectedStore } from '$lib/souvenir/adapter/presenter/store/walletConnectedStore';
-	import { WalletsDiscoveredStore } from '$lib/souvenir/adapter/presenter/store/walletsDiscoveredStore';
-	import SouvenirPage from '$lib/souvenir/framework/ui/SouvenirPage.svelte';
+	import { getContainer } from '#lib/shared/framework/ui/containerContext.ts';
+	import { EligibilityCheckedStore } from '#lib/souvenir/adapter/presenter/store/eligibilityCheckedStore.ts';
+	import { NetworkSwitchedStore } from '#lib/souvenir/adapter/presenter/store/networkSwitchedStore.ts';
+	import { SouvenirMintedStore } from '#lib/souvenir/adapter/presenter/store/souvenirMintedStore.ts';
+	import { WalletConnectedStore } from '#lib/souvenir/adapter/presenter/store/walletConnectedStore.ts';
+	import { WalletsDiscoveredStore } from '#lib/souvenir/adapter/presenter/store/walletsDiscoveredStore.ts';
+	import SouvenirPage from '#lib/souvenir/framework/ui/SouvenirPage.svelte';
 
 	const container = getContainer();
 

@@ -1,5 +1,5 @@
-import type { LabelRepository } from '$lib/label/application/port/labelRepository';
-import type { Label } from '$lib/label/domain/entity/label';
+import type { LabelRepository } from '#lib/label/application/port/labelRepository.ts';
+import type { Label } from '#lib/label/domain/entity/label.ts';
 
 export class GetLabelUseCase {
 	constructor(private readonly labelRepository: LabelRepository) {}

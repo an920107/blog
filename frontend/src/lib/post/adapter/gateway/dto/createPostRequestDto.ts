@@ -1,4 +1,4 @@
-import type { CreatePostDraftParams } from '$lib/post/application/port/postRepository';
+import type { CreatePostDraftParams } from '#lib/post/application/port/postRepository.ts';
 
 export class CreatePostRequestDto {
 	readonly semanticId: string;

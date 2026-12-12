@@ -1,5 +1,5 @@
-import { WalletAddressViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletAddressViewModel';
-import type { SouvenirContractSpec } from '$lib/souvenir/domain/entity/souvenirContractSpec';
+import { WalletAddressViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletAddressViewModel.ts';
+import type { SouvenirContractSpec } from '#lib/souvenir/domain/entity/souvenirContractSpec.ts';
 
 export class SouvenirContractInfoViewModel {
 	readonly chainId: number;

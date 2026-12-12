@@ -1,4 +1,4 @@
-import type { SouvenirEligibility } from '$lib/souvenir/domain/entity/souvenirEligibility';
+import type { SouvenirEligibility } from '#lib/souvenir/domain/entity/souvenirEligibility.ts';
 
 export type SouvenirEligibilityStatus = 'ready' | 'paused' | 'already-claimed';
 

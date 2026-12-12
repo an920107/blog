@@ -1,5 +1,5 @@
-import { MintReceipt } from '$lib/souvenir/domain/entity/mintReceipt';
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
+import { MintReceipt } from '#lib/souvenir/domain/entity/mintReceipt.ts';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
 
 export class MintReceiptDto {
 	readonly txHash: HexAddress;

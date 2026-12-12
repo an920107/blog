@@ -3,9 +3,9 @@
 	import { Dialog as DialogPrimitive } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 
-	import * as Dialog from '$lib/shared/framework/components/ui/dialog/index';
-	import { cn, type WithoutChildrenOrChild } from '$lib/shared/framework/components/utils';
-	import { Strings } from '$lib/strings';
+	import * as Dialog from '#lib/shared/framework/components/ui/dialog/index.ts';
+	import { cn, type WithoutChildrenOrChild } from '#lib/shared/framework/components/utils.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	let {
 		ref = $bindable(null),

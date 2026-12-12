@@ -1,4 +1,4 @@
-import type { UpdatePostParams } from '$lib/post/application/port/postRepository';
+import type { UpdatePostParams } from '#lib/post/application/port/postRepository.ts';
 
 export class UpdatePostRequestDto {
 	title: string;

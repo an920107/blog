@@ -1,9 +1,9 @@
 <script lang="ts">
+	import { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import type { PostInfoViewModel } from '#lib/post/adapter/presenter/viewModel/postInfoViewModel.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
 	import { resolve } from '$app/paths';
-	import { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import type { PostInfoViewModel } from '$lib/post/adapter/presenter/viewModel/postInfoViewModel';
-	import { cn } from '$lib/shared/framework/components/utils';
 
 	const { postInfo }: { postInfo: PostInfoViewModel } = $props();
 

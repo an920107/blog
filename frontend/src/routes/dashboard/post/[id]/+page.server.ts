@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { Strings } from '$lib/strings';
+import { Strings } from '#lib/strings.ts';
 
 import type { PageServerLoad } from './$types';
 

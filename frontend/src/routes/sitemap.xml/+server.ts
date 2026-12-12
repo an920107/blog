@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 
-import { buildSitemapDocument } from '$lib/seo/framework/xml/sitemapDocument';
-import { Strings } from '$lib/strings';
+import { buildSitemapDocument } from '#lib/seo/framework/xml/sitemapDocument.ts';
+import { Strings } from '#lib/strings.ts';
 
 import type { RequestHandler } from './$types';
 

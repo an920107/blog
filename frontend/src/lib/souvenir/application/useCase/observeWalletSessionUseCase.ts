@@ -1,7 +1,7 @@
 import type {
 	WalletGateway,
 	WalletSessionHandlers,
-} from '$lib/souvenir/application/port/walletGateway';
+} from '#lib/souvenir/application/port/walletGateway.ts';
 
 export class ObserveWalletSessionUseCase {
 	constructor(private readonly walletGateway: WalletGateway) {}

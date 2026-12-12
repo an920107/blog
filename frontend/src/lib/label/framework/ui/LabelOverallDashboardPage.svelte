@@ -2,22 +2,22 @@
 	import { getContext, onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
 
-	import { resolve } from '$app/paths';
-	import { LabelCreatedStore } from '$lib/label/adapter/presenter/store/labelCreatedStore';
-	import { LabelsListedStore } from '$lib/label/adapter/presenter/store/labelsListedStore';
-	import { ColorViewModel } from '$lib/label/adapter/presenter/viewModel/colorViewModel';
-	import ColorCode from '$lib/label/framework/ui/ColorCode.svelte';
+	import { LabelCreatedStore } from '#lib/label/adapter/presenter/store/labelCreatedStore.ts';
+	import { LabelsListedStore } from '#lib/label/adapter/presenter/store/labelsListedStore.ts';
+	import { ColorViewModel } from '#lib/label/adapter/presenter/viewModel/colorViewModel.ts';
+	import ColorCode from '#lib/label/framework/ui/ColorCode.svelte';
 	import EditLabelDialog, {
 		type EditLabelDialogFormParams,
-	} from '$lib/label/framework/ui/EditLabelDialog.svelte';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import { TableCell } from '$lib/shared/framework/components/ui/table';
-	import Table from '$lib/shared/framework/components/ui/table/table.svelte';
-	import TableBody from '$lib/shared/framework/components/ui/table/table-body.svelte';
-	import TableHead from '$lib/shared/framework/components/ui/table/table-head.svelte';
-	import TableHeader from '$lib/shared/framework/components/ui/table/table-header.svelte';
-	import TableRow from '$lib/shared/framework/components/ui/table/table-row.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/label/framework/ui/EditLabelDialog.svelte';
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import { TableCell } from '#lib/shared/framework/components/ui/table/index.ts';
+	import Table from '#lib/shared/framework/components/ui/table/table.svelte';
+	import TableBody from '#lib/shared/framework/components/ui/table/table-body.svelte';
+	import TableHead from '#lib/shared/framework/components/ui/table/table-head.svelte';
+	import TableHeader from '#lib/shared/framework/components/ui/table/table-header.svelte';
+	import TableRow from '#lib/shared/framework/components/ui/table/table-row.svelte';
+	import { Strings } from '#lib/strings.ts';
+	import { resolve } from '$app/paths';
 
 	const labelCreatedStore = getContext<LabelCreatedStore>(LabelCreatedStore.name);
 	const labelCreatedState = $derived($labelCreatedStore);
@@ -77,8 +77,10 @@
 					<TableHead>
 						<a
 							href={resolve('/dashboard/label/[id]', { id: label.id.toString() })}
-							class="underline">{label.id}</a
+							class="underline"
 						>
+							{label.id}
+						</a>
 					</TableHead>
 					<TableCell>
 						<span class="text-wrap"> {label.name}</span>

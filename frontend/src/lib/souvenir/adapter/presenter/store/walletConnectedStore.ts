@@ -1,11 +1,11 @@
 import { get } from 'svelte/store';
 
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
-import { WalletConnectionViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletConnectionViewModel';
-import type { ConnectWalletUseCase } from '$lib/souvenir/application/useCase/connectWalletUseCase';
-import type { DisconnectWalletUseCase } from '$lib/souvenir/application/useCase/disconnectWalletUseCase';
-import type { ObserveWalletSessionUseCase } from '$lib/souvenir/application/useCase/observeWalletSessionUseCase';
-import type { SouvenirContractSpec } from '$lib/souvenir/domain/entity/souvenirContractSpec';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
+import { WalletConnectionViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletConnectionViewModel.ts';
+import type { ConnectWalletUseCase } from '#lib/souvenir/application/useCase/connectWalletUseCase.ts';
+import type { DisconnectWalletUseCase } from '#lib/souvenir/application/useCase/disconnectWalletUseCase.ts';
+import type { ObserveWalletSessionUseCase } from '#lib/souvenir/application/useCase/observeWalletSessionUseCase.ts';
+import type { SouvenirContractSpec } from '#lib/souvenir/domain/entity/souvenirContractSpec.ts';
 
 export class WalletConnectedStore extends BaseActionStore<WalletConnectionViewModel, string> {
 	private unsubscribeSession: (() => void) | null = null;

@@ -10,12 +10,12 @@
 
 	import { getContext, onDestroy, onMount, type Snippet } from 'svelte';
 
+	import { DrawerConfiguredStore } from '#lib/shared/adapter/presenter/store/drawerConfiguredStore.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import ThemeToggle from '#lib/shared/framework/ui/ThemeToggle.svelte';
+	import { Strings } from '#lib/strings.ts';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { DrawerConfiguredStore } from '$lib/shared/adapter/presenter/store/drawerConfiguredStore';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import ThemeToggle from '$lib/shared/framework/ui/ThemeToggle.svelte';
-	import { Strings } from '$lib/strings';
 
 	const { actions, search }: { actions: NavigationActionProps[]; search?: Snippet } = $props();
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Strings } from '$lib/strings';
+	import { Strings } from '#lib/strings.ts';
 
 	const {
 		title,

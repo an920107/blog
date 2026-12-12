@@ -5,7 +5,7 @@
 		cn,
 		type WithElementRef,
 		type WithoutChildren,
-	} from '$lib/shared/framework/components/utils.js';
+	} from '#lib/shared/framework/components/utils.js';
 
 	let {
 		ref = $bindable(null),

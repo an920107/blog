@@ -1,6 +1,6 @@
-import { PostViewModel } from '$lib/post/adapter/presenter/viewModel/postViewModel';
-import type { GetRelatedPostsUseCase } from '$lib/post/application/useCase/getRelatedPostsUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
+import { PostViewModel } from '#lib/post/adapter/presenter/viewModel/postViewModel.ts';
+import type { GetRelatedPostsUseCase } from '#lib/post/application/useCase/getRelatedPostsUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
 
 export interface RelatedPostsTriggerParams {
 	id: string | number;

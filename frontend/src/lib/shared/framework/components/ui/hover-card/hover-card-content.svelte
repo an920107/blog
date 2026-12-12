@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { LinkPreview as HoverCardPrimitive } from 'bits-ui';
 
-	import { cn } from '$lib/shared/framework/components/utils.js';
+	import { cn } from '#lib/shared/framework/components/utils.js';
 
 	let {
 		ref = $bindable(null),

@@ -1,8 +1,8 @@
+import { Environment } from '#lib/environment.ts';
+import type { GetAllPostsUseCase } from '#lib/post/application/useCase/getAllPostsUseCase.ts';
+import type { PostInfo } from '#lib/post/domain/entity/postInfo.ts';
+import { PostPage } from '#lib/seo/domain/entity/postPage.ts';
 import { resolve } from '$app/paths';
-import { Environment } from '$lib/environment';
-import type { GetAllPostsUseCase } from '$lib/post/application/useCase/getAllPostsUseCase';
-import type { PostInfo } from '$lib/post/domain/entity/postInfo';
-import { PostPage } from '$lib/seo/domain/entity/postPage';
 
 /**
  * Turns published posts into their public pages. The public URL of a post is a frontend

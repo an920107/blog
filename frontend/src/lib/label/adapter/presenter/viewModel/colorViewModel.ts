@@ -1,5 +1,5 @@
-import { Color } from '$lib/label/domain/entity/color';
-import { Strings } from '$lib/strings';
+import { Color } from '#lib/label/domain/entity/color.ts';
+import { Strings } from '#lib/strings.ts';
 
 export class ColorViewModel {
 	readonly red: number;

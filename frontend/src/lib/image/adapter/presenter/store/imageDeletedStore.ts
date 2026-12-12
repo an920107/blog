@@ -1,5 +1,5 @@
-import type { DeleteImageUseCase } from '$lib/image/application/useCase/deleteImageUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
+import type { DeleteImageUseCase } from '#lib/image/application/useCase/deleteImageUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
 
 export class ImageDeletedStore extends BaseActionStore<void, number> {
 	constructor(private readonly deleteImageUseCase: DeleteImageUseCase) {

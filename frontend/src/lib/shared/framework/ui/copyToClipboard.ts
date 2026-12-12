@@ -1,6 +1,6 @@
 import { toast } from 'svelte-sonner';
 
-import { Strings } from '$lib/strings';
+import { Strings } from '#lib/strings.ts';
 
 export interface CopyToClipboardOptions {
 	successMessage?: string;

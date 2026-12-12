@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { ColorDto, colorResponseSchema } from '$lib/label/adapter/gateway/dto/colorDto';
-import { Label } from '$lib/label/domain/entity/label';
+import { ColorDto, colorResponseSchema } from '#lib/label/adapter/gateway/dto/colorDto.ts';
+import { Label } from '#lib/label/domain/entity/label.ts';
 
 export const labelResponseSchema = z.object({
 	id: z.int32(),

@@ -1,4 +1,4 @@
-import type { PostInfo } from '$lib/post/domain/entity/postInfo';
+import type { PostInfo } from '#lib/post/domain/entity/postInfo.ts';
 
 export class Post {
 	readonly id: number;

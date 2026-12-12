@@ -1,6 +1,6 @@
-import { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-import type { GetAllLabelsUseCase } from '$lib/label/application/useCase/getAllLabelsUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
+import { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+import type { GetAllLabelsUseCase } from '#lib/label/application/useCase/getAllLabelsUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
 
 export class LabelsListedStore extends BaseActionStore<readonly LabelViewModel[]> {
 	constructor(

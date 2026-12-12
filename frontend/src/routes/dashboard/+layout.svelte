@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { DashboardLink } from '$lib/dashboard/framework/ui/dashboardLink';
-	import DashboardNavbar from '$lib/dashboard/framework/ui/DashboardNavbar.svelte';
-	import { Strings } from '$lib/strings';
+	import type { DashboardLink } from '#lib/dashboard/framework/ui/dashboardLink.ts';
+	import DashboardNavbar from '#lib/dashboard/framework/ui/DashboardNavbar.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	import type { LayoutProps } from './$types';
 

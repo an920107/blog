@@ -1,16 +1,16 @@
-import { ImageRepositoryImpl } from '$lib/image/adapter/gateway/imageRepositoryImpl';
-import { ImageDeletedStore } from '$lib/image/adapter/presenter/store/imageDeletedStore';
-import { ImageLoadedStore } from '$lib/image/adapter/presenter/store/imageLoadedStore';
-import { ImagesListedStore } from '$lib/image/adapter/presenter/store/imagesListedStore';
-import { ImageUploadedStore } from '$lib/image/adapter/presenter/store/imageUploadedStore';
-import type { ImageInfoViewModel } from '$lib/image/adapter/presenter/viewModel/imageInfoViewModel';
-import type { ImageRepository } from '$lib/image/application/port/imageRepository';
-import { DeleteImageUseCase } from '$lib/image/application/useCase/deleteImageUseCase';
-import { GetImageInfoUseCase } from '$lib/image/application/useCase/getImageInfoUseCase';
-import { ListImagesUseCase } from '$lib/image/application/useCase/listImagesUseCase';
-import { UploadImageUseCase } from '$lib/image/application/useCase/uploadImageUseCase';
-import { ImageApiServiceImpl } from '$lib/image/framework/api/imageApiServiceImpl';
-import type { ApiClient } from '$lib/shared/framework/http/apiClient';
+import { ImageRepositoryImpl } from '#lib/image/adapter/gateway/imageRepositoryImpl.ts';
+import { ImageDeletedStore } from '#lib/image/adapter/presenter/store/imageDeletedStore.ts';
+import { ImageLoadedStore } from '#lib/image/adapter/presenter/store/imageLoadedStore.ts';
+import { ImagesListedStore } from '#lib/image/adapter/presenter/store/imagesListedStore.ts';
+import { ImageUploadedStore } from '#lib/image/adapter/presenter/store/imageUploadedStore.ts';
+import type { ImageInfoViewModel } from '#lib/image/adapter/presenter/viewModel/imageInfoViewModel.ts';
+import type { ImageRepository } from '#lib/image/application/port/imageRepository.ts';
+import { DeleteImageUseCase } from '#lib/image/application/useCase/deleteImageUseCase.ts';
+import { GetImageInfoUseCase } from '#lib/image/application/useCase/getImageInfoUseCase.ts';
+import { ListImagesUseCase } from '#lib/image/application/useCase/listImagesUseCase.ts';
+import { UploadImageUseCase } from '#lib/image/application/useCase/uploadImageUseCase.ts';
+import { ImageApiServiceImpl } from '#lib/image/framework/api/imageApiServiceImpl.ts';
+import type { ApiClient } from '#lib/shared/framework/http/apiClient.ts';
 
 export function createImageModule(apiClient: ApiClient) {
 	const apiService = new ImageApiServiceImpl(apiClient);

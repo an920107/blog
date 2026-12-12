@@ -1,7 +1,7 @@
-import { Links } from '$lib/links';
-import type { MintReceipt } from '$lib/souvenir/domain/entity/mintReceipt';
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
-import { Strings } from '$lib/strings';
+import { Links } from '#lib/links.ts';
+import type { MintReceipt } from '#lib/souvenir/domain/entity/mintReceipt.ts';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
+import { Strings } from '#lib/strings.ts';
 
 export class MintReceiptViewModel {
 	readonly txHash: HexAddress;

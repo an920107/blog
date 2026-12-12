@@ -1,6 +1,6 @@
 <script lang="ts">
-	import TitleScreenAnimatedTags from '$lib/home/framework/ui/TitleScreenAnimatedTags.svelte';
-	import { Strings } from '$lib/strings';
+	import TitleScreenAnimatedTags from '#lib/home/framework/ui/TitleScreenAnimatedTags.svelte';
+	import { Strings } from '#lib/strings.ts';
 </script>
 
 <div

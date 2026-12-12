@@ -1,8 +1,7 @@
 use anyhow::anyhow;
 use async_trait::async_trait;
-use deadpool_redis::Pool;
+use deadpool_redis::{Pool, redis::AsyncCommands};
 use fnv_rs::{Fnv128, FnvHasher};
-use redis::AsyncCommands;
 
 use crate::{
     adapter::port::search_query_embedding_cache::SearchQueryEmbeddingCache,

@@ -1,6 +1,6 @@
 import { getContext, setContext } from 'svelte';
 
-import type { Container } from '$lib/container';
+import type { Container } from '#lib/container.ts';
 
 const CONTAINER_CONTEXT_KEY = Symbol('container');
 

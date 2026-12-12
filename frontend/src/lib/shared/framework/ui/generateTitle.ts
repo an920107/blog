@@ -1,4 +1,4 @@
-import { Strings } from '$lib/strings';
+import { Strings } from '#lib/strings.ts';
 
 export default function generateTitle(pageTitle?: string): string {
 	if (!pageTitle) return Strings.APP_NAME;

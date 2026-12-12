@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 
-	import Switch from '$lib/shared/framework/components/ui/switch/switch.svelte';
+	import Switch from '#lib/shared/framework/components/ui/switch/switch.svelte';
 
 	const {
 		for: htmlFor,

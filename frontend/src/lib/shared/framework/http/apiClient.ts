@@ -1,5 +1,5 @@
-import type { HttpClient } from '$lib/shared/adapter/port/httpClient';
-import { ApiError } from '$lib/shared/framework/http/apiError';
+import type { HttpClient } from '#lib/shared/adapter/port/httpClient.ts';
+import { ApiError } from '#lib/shared/framework/http/apiError.ts';
 
 type JsonParser<T> = (json: unknown) => T;
 

@@ -1,7 +1,7 @@
-import { PostViewModel } from '$lib/post/adapter/presenter/viewModel/postViewModel';
-import type { UpdatePostParams } from '$lib/post/application/port/postRepository';
-import type { UpdatePostUseCase } from '$lib/post/application/useCase/updatePostUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
+import { PostViewModel } from '#lib/post/adapter/presenter/viewModel/postViewModel.ts';
+import type { UpdatePostParams } from '#lib/post/application/port/postRepository.ts';
+import type { UpdatePostUseCase } from '#lib/post/application/useCase/updatePostUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
 
 interface PostUpdatedTriggerParams {
 	id: number;

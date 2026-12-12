@@ -1,7 +1,7 @@
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
-import { SouvenirEligibilityViewModel } from '$lib/souvenir/adapter/presenter/viewModel/souvenirEligibilityViewModel';
-import type { CheckEligibilityUseCase } from '$lib/souvenir/application/useCase/checkEligibilityUseCase';
-import type { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
+import { SouvenirEligibilityViewModel } from '#lib/souvenir/adapter/presenter/viewModel/souvenirEligibilityViewModel.ts';
+import type { CheckEligibilityUseCase } from '#lib/souvenir/application/useCase/checkEligibilityUseCase.ts';
+import type { WalletConnection } from '#lib/souvenir/domain/entity/walletConnection.ts';
 
 export class EligibilityCheckedStore extends BaseActionStore<
 	SouvenirEligibilityViewModel,

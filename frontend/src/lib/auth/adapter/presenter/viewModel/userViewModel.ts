@@ -1,4 +1,4 @@
-import type { User } from '$lib/auth/domain/entity/user';
+import type { User } from '#lib/auth/domain/entity/user.ts';
 
 export class UserViewModel {
 	readonly id: number;

@@ -1,6 +1,6 @@
-import type { MintReceipt } from '$lib/souvenir/domain/entity/mintReceipt';
-import type { SouvenirEligibility } from '$lib/souvenir/domain/entity/souvenirEligibility';
-import type { HexAddress, WalletAddress } from '$lib/souvenir/domain/entity/walletAddress';
+import type { MintReceipt } from '#lib/souvenir/domain/entity/mintReceipt.ts';
+import type { SouvenirEligibility } from '#lib/souvenir/domain/entity/souvenirEligibility.ts';
+import type { HexAddress, WalletAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
 
 export interface MintProgressObserver {
 	onConfirmingWallet?(): void;

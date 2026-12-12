@@ -3,22 +3,22 @@
 	import { getContext, onDestroy, onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 
-	import { Environment } from '$lib/environment';
-	import { Links } from '$lib/links';
-	import { PostLoadedStore } from '$lib/post/adapter/presenter/store/postLoadedStore';
-	import { RelatedPostsLoadedStore } from '$lib/post/adapter/presenter/store/relatedPostsLoadedStore';
+	import { Environment } from '#lib/environment.ts';
+	import { Links } from '#lib/links.ts';
+	import { PostLoadedStore } from '#lib/post/adapter/presenter/store/postLoadedStore.ts';
+	import { RelatedPostsLoadedStore } from '#lib/post/adapter/presenter/store/relatedPostsLoadedStore.ts';
 	import MarkdownRenderer, {
 		type HeadingItem,
-	} from '$lib/post/framework/ui/MarkdownRenderer.svelte';
-	import PostHeader from '$lib/post/framework/ui/PostHeader.svelte';
-	import RelatedPostsFeed from '$lib/post/framework/ui/RelatedPostsFeed.svelte';
-	import ShareButton from '$lib/post/framework/ui/ShareButton.svelte';
-	import { DrawerConfiguredStore } from '$lib/shared/adapter/presenter/store/drawerConfiguredStore';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import generateTitle from '$lib/shared/framework/ui/generateTitle';
-	import OpenGraph from '$lib/shared/framework/ui/OpenGraph.svelte';
-	import StructuredData from '$lib/shared/framework/ui/StructuredData.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/post/framework/ui/MarkdownRenderer.svelte';
+	import PostHeader from '#lib/post/framework/ui/PostHeader.svelte';
+	import RelatedPostsFeed from '#lib/post/framework/ui/RelatedPostsFeed.svelte';
+	import ShareButton from '#lib/post/framework/ui/ShareButton.svelte';
+	import { DrawerConfiguredStore } from '#lib/shared/adapter/presenter/store/drawerConfiguredStore.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import generateTitle from '#lib/shared/framework/ui/generateTitle.ts';
+	import OpenGraph from '#lib/shared/framework/ui/OpenGraph.svelte';
+	import StructuredData from '#lib/shared/framework/ui/StructuredData.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	const { id }: { id: string } = $props();
 

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 
+	import TerminalLastLine from '#lib/home/framework/ui/TerminalLastLine.svelte';
+	import TerminalNormalLine from '#lib/home/framework/ui/TerminalNormalLine.svelte';
+	import TerminalPromptLine from '#lib/home/framework/ui/TerminalPromptLine.svelte';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import { Strings } from '#lib/strings.ts';
 	import { resolve } from '$app/paths';
-	import TerminalLastLine from '$lib/home/framework/ui/TerminalLastLine.svelte';
-	import TerminalNormalLine from '$lib/home/framework/ui/TerminalNormalLine.svelte';
-	import TerminalPromptLine from '$lib/home/framework/ui/TerminalPromptLine.svelte';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import { Strings } from '$lib/strings';
 
 	const lines = Strings.SELF_INTRODUCTION_LINES;
 	const promptActionClass =

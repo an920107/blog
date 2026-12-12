@@ -1,4 +1,4 @@
-import type { WalletGateway } from '$lib/souvenir/application/port/walletGateway';
+import type { WalletGateway } from '#lib/souvenir/application/port/walletGateway.ts';
 
 export class DisconnectWalletUseCase {
 	constructor(private readonly walletGateway: WalletGateway) {}

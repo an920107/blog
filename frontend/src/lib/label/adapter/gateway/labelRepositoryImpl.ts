@@ -1,12 +1,12 @@
-import { CreateLabelRequestDto } from '$lib/label/adapter/gateway/dto/createLabelRequestDto';
-import { UpdateLabelRequestDto } from '$lib/label/adapter/gateway/dto/updateLabelRequestDto';
-import type { LabelApiService } from '$lib/label/adapter/port/labelApiService';
+import { CreateLabelRequestDto } from '#lib/label/adapter/gateway/dto/createLabelRequestDto.ts';
+import { UpdateLabelRequestDto } from '#lib/label/adapter/gateway/dto/updateLabelRequestDto.ts';
+import type { LabelApiService } from '#lib/label/adapter/port/labelApiService.ts';
 import type {
 	CreateLabelParams,
 	LabelRepository,
 	UpdateLabelParams,
-} from '$lib/label/application/port/labelRepository';
-import type { Label } from '$lib/label/domain/entity/label';
+} from '#lib/label/application/port/labelRepository.ts';
+import type { Label } from '#lib/label/domain/entity/label.ts';
 
 export class LabelRepositoryImpl implements LabelRepository {
 	constructor(private readonly labelApiService: LabelApiService) {}

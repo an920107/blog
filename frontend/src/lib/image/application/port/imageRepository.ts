@@ -1,4 +1,4 @@
-import type { ImageInfo } from '$lib/image/domain/entity/imageInfo';
+import type { ImageInfo } from '#lib/image/domain/entity/imageInfo.ts';
 
 export interface ImageRepository {
 	uploadImage(file: File): Promise<ImageInfo>;

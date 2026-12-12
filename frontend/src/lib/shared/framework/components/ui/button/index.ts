@@ -3,7 +3,7 @@ import Root, {
 	type ButtonSize,
 	type ButtonVariant,
 	buttonVariants,
-} from '$lib/shared/framework/components/ui/button/button.svelte';
+} from '#lib/shared/framework/components/ui/button/button.svelte';
 
 export {
 	//

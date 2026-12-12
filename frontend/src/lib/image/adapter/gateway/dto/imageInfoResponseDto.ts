@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { ImageInfo } from '$lib/image/domain/entity/imageInfo';
+import { ImageInfo } from '#lib/image/domain/entity/imageInfo.ts';
 
 export const imageInfoResponseSchema = z.object({
 	id: z.int32(),

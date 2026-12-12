@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { dev } from '$app/environment';
-	import { Environment } from '$lib/environment';
-	import { Links } from '$lib/links';
-	import MarkdownRenderer from '$lib/post/framework/ui/MarkdownRenderer.svelte';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import generateTitle from '$lib/shared/framework/ui/generateTitle';
-	import OpenGraph from '$lib/shared/framework/ui/OpenGraph.svelte';
-	import type { SouvenirContractInfoViewModel } from '$lib/souvenir/adapter/presenter/viewModel/souvenirContractInfoViewModel';
-	import type { MockSouvenirScenario } from '$lib/souvenir/framework/mock/mockSouvenirScenario';
-	import SouvenirArtworkCard from '$lib/souvenir/framework/ui/SouvenirArtworkCard.svelte';
-	import SouvenirMintPanel from '$lib/souvenir/framework/ui/SouvenirMintPanel.svelte';
-	import SouvenirMockControls from '$lib/souvenir/framework/ui/SouvenirMockControls.svelte';
-	import { Strings } from '$lib/strings';
+	import { Environment } from '#lib/environment.ts';
+	import { Links } from '#lib/links.ts';
+	import MarkdownRenderer from '#lib/post/framework/ui/MarkdownRenderer.svelte';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import generateTitle from '#lib/shared/framework/ui/generateTitle.ts';
+	import OpenGraph from '#lib/shared/framework/ui/OpenGraph.svelte';
+	import type { SouvenirContractInfoViewModel } from '#lib/souvenir/adapter/presenter/viewModel/souvenirContractInfoViewModel.ts';
+	import type { MockSouvenirScenario } from '#lib/souvenir/framework/mock/mockSouvenirScenario.ts';
+	import SouvenirArtworkCard from '#lib/souvenir/framework/ui/SouvenirArtworkCard.svelte';
+	import SouvenirMintPanel from '#lib/souvenir/framework/ui/SouvenirMintPanel.svelte';
+	import SouvenirMockControls from '#lib/souvenir/framework/ui/SouvenirMockControls.svelte';
+	import { Strings } from '#lib/strings.ts';
+	import { dev } from '$app/env';
 
 	const {
 		contractInfo,

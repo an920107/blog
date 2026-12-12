@@ -2,19 +2,19 @@
 	import { getContext } from 'svelte';
 	import { get } from 'svelte/store';
 
-	import { Button } from '$lib/shared/framework/components/ui/button';
-	import { EligibilityCheckedStore } from '$lib/souvenir/adapter/presenter/store/eligibilityCheckedStore';
-	import { NetworkSwitchedStore } from '$lib/souvenir/adapter/presenter/store/networkSwitchedStore';
-	import { SouvenirMintedStore } from '$lib/souvenir/adapter/presenter/store/souvenirMintedStore';
-	import { WalletConnectedStore } from '$lib/souvenir/adapter/presenter/store/walletConnectedStore';
-	import { WalletsDiscoveredStore } from '$lib/souvenir/adapter/presenter/store/walletsDiscoveredStore';
-	import type { WalletConnectionViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletConnectionViewModel';
+	import { Button } from '#lib/shared/framework/components/ui/button/index.ts';
+	import { EligibilityCheckedStore } from '#lib/souvenir/adapter/presenter/store/eligibilityCheckedStore.ts';
+	import { NetworkSwitchedStore } from '#lib/souvenir/adapter/presenter/store/networkSwitchedStore.ts';
+	import { SouvenirMintedStore } from '#lib/souvenir/adapter/presenter/store/souvenirMintedStore.ts';
+	import { WalletConnectedStore } from '#lib/souvenir/adapter/presenter/store/walletConnectedStore.ts';
+	import { WalletsDiscoveredStore } from '#lib/souvenir/adapter/presenter/store/walletsDiscoveredStore.ts';
+	import type { WalletConnectionViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletConnectionViewModel.ts';
 	import type {
 		MockEligibilityMode,
 		MockMintMode,
 		MockSouvenirScenario,
-	} from '$lib/souvenir/framework/mock/mockSouvenirScenario';
-	import { Strings } from '$lib/strings';
+	} from '#lib/souvenir/framework/mock/mockSouvenirScenario.ts';
+	import { Strings } from '#lib/strings.ts';
 
 	type PresetId =
 		| 'disconnected'

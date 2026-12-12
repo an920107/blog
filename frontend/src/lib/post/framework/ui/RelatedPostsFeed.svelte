@@ -1,10 +1,10 @@
 <script lang="ts">
+	import type { PostViewModel } from '#lib/post/adapter/presenter/viewModel/postViewModel.ts';
+	import MarkdownRenderer from '#lib/post/framework/ui/MarkdownRenderer.svelte';
+	import PostHeader from '#lib/post/framework/ui/PostHeader.svelte';
+	import { Button } from '#lib/shared/framework/components/ui/button/index.ts';
+	import { Strings } from '#lib/strings.ts';
 	import { resolve } from '$app/paths';
-	import type { PostViewModel } from '$lib/post/adapter/presenter/viewModel/postViewModel';
-	import MarkdownRenderer from '$lib/post/framework/ui/MarkdownRenderer.svelte';
-	import PostHeader from '$lib/post/framework/ui/PostHeader.svelte';
-	import { Button } from '$lib/shared/framework/components/ui/button';
-	import { Strings } from '$lib/strings';
 
 	const { posts }: { posts: readonly PostViewModel[] } = $props();
 </script>

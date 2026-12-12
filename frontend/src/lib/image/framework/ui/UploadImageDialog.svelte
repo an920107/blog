@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { buttonVariants } from '$lib/shared/framework/components/ui/button';
-	import Button from '$lib/shared/framework/components/ui/button/button.svelte';
+	import Button from '#lib/shared/framework/components/ui/button/button.svelte';
+	import { buttonVariants } from '#lib/shared/framework/components/ui/button/index.ts';
 	import {
 		Dialog,
 		DialogContent,
@@ -8,10 +8,10 @@
 		DialogHeader,
 		DialogTitle,
 		DialogTrigger,
-	} from '$lib/shared/framework/components/ui/dialog';
-	import Input from '$lib/shared/framework/components/ui/input/input.svelte';
-	import Label from '$lib/shared/framework/components/ui/label/label.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/shared/framework/components/ui/dialog/index.ts';
+	import Input from '#lib/shared/framework/components/ui/input/input.svelte';
+	import Label from '#lib/shared/framework/components/ui/label/label.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	const {
 		disabled,
@@ -75,9 +75,9 @@
 		</form>
 
 		<DialogFooter class="mt-6">
-			<Button variant="outline" onclick={() => (open = false)} {disabled}
-				>{Strings.CANCEL_DIALOG}</Button
-			>
+			<Button variant="outline" onclick={() => (open = false)} {disabled}>
+				{Strings.CANCEL_DIALOG}
+			</Button>
 			<Button type="submit" form="upload-image-form" {disabled}>{Strings.SUBMIT}</Button>
 		</DialogFooter>
 	</DialogContent>

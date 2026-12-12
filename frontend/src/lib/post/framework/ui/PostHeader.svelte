@@ -3,11 +3,11 @@
 
 	import type { Snippet } from 'svelte';
 
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import type { PostInfoViewModel } from '#lib/post/adapter/presenter/viewModel/postInfoViewModel.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import { Strings } from '#lib/strings.ts';
 	import { resolve } from '$app/paths';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import type { PostInfoViewModel } from '$lib/post/adapter/presenter/viewModel/postInfoViewModel';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import { Strings } from '$lib/strings';
 
 	const {
 		postInfo,

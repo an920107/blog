@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onDestroy, onMount, type Snippet } from 'svelte';
 
-	import TerminalCursor from '$lib/home/framework/ui/TerminalCursor.svelte';
-	import { Strings } from '$lib/strings';
+	import TerminalCursor from '#lib/home/framework/ui/TerminalCursor.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	const { children }: { children: Snippet } = $props();
 

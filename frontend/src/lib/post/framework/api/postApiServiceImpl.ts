@@ -1,12 +1,12 @@
-import type { CreatePostRequestDto } from '$lib/post/adapter/gateway/dto/createPostRequestDto';
-import { PostInfoResponseDto } from '$lib/post/adapter/gateway/dto/postInfoResponseDto';
-import type { PostListQueryDto } from '$lib/post/adapter/gateway/dto/postListQueryDto';
-import { PostResponseDto } from '$lib/post/adapter/gateway/dto/postResponseDto';
-import type { RelatedPostsQueryDto } from '$lib/post/adapter/gateway/dto/relatedPostsQueryDto';
-import type { UpdatePostRequestDto } from '$lib/post/adapter/gateway/dto/updatePostRequestDto';
-import type { PostApiService } from '$lib/post/adapter/port/postApiService';
-import { ApiClient } from '$lib/shared/framework/http/apiClient';
-import { HttpStatusCode } from '$lib/shared/framework/http/httpStatusCode';
+import type { CreatePostRequestDto } from '#lib/post/adapter/gateway/dto/createPostRequestDto.ts';
+import { PostInfoResponseDto } from '#lib/post/adapter/gateway/dto/postInfoResponseDto.ts';
+import type { PostListQueryDto } from '#lib/post/adapter/gateway/dto/postListQueryDto.ts';
+import { PostResponseDto } from '#lib/post/adapter/gateway/dto/postResponseDto.ts';
+import type { RelatedPostsQueryDto } from '#lib/post/adapter/gateway/dto/relatedPostsQueryDto.ts';
+import type { UpdatePostRequestDto } from '#lib/post/adapter/gateway/dto/updatePostRequestDto.ts';
+import type { PostApiService } from '#lib/post/adapter/port/postApiService.ts';
+import { ApiClient } from '#lib/shared/framework/http/apiClient.ts';
+import { HttpStatusCode } from '#lib/shared/framework/http/httpStatusCode.ts';
 
 export class PostApiServiceImpl implements PostApiService {
 	constructor(private readonly apiClient: ApiClient) {}

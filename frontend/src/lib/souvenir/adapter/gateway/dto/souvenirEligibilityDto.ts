@@ -1,4 +1,4 @@
-import { SouvenirEligibility } from '$lib/souvenir/domain/entity/souvenirEligibility';
+import { SouvenirEligibility } from '#lib/souvenir/domain/entity/souvenirEligibility.ts';
 
 export class SouvenirEligibilityDto {
 	readonly mintActive: boolean;

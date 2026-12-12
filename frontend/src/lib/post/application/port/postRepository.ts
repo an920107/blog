@@ -1,5 +1,5 @@
-import type { Post } from '$lib/post/domain/entity/post';
-import type { PostInfo } from '$lib/post/domain/entity/postInfo';
+import type { Post } from '#lib/post/domain/entity/post.ts';
+import type { PostInfo } from '#lib/post/domain/entity/postInfo.ts';
 
 export interface PostRepository {
 	getAllPosts(showUnpublished: boolean, labelId?: number, keyword?: string): Promise<PostInfo[]>;

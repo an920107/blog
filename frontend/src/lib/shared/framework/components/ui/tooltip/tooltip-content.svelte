@@ -2,9 +2,9 @@
 	import { Tooltip as TooltipPrimitive } from 'bits-ui';
 	import type { ComponentProps } from 'svelte';
 
-	import TooltipPortal from '$lib/shared/framework/components/ui/tooltip/tooltip-portal.svelte';
-	import type { WithoutChildrenOrChild } from '$lib/shared/framework/components/utils.js';
-	import { cn } from '$lib/shared/framework/components/utils.js';
+	import TooltipPortal from '#lib/shared/framework/components/ui/tooltip/tooltip-portal.svelte';
+	import type { WithoutChildrenOrChild } from '#lib/shared/framework/components/utils.js';
+	import { cn } from '#lib/shared/framework/components/utils.js';
 
 	let {
 		ref = $bindable(null),

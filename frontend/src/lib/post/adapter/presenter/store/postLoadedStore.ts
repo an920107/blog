@@ -1,7 +1,7 @@
-import { PostViewModel } from '$lib/post/adapter/presenter/viewModel/postViewModel';
-import type { GetPostUseCase } from '$lib/post/application/useCase/getPostUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
-import { Strings } from '$lib/strings';
+import { PostViewModel } from '#lib/post/adapter/presenter/viewModel/postViewModel.ts';
+import type { GetPostUseCase } from '#lib/post/application/useCase/getPostUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
+import { Strings } from '#lib/strings.ts';
 
 export class PostLoadedStore extends BaseActionStore<PostViewModel, string | number> {
 	protected readonly notFoundMessage = Strings.POST_NOT_FOUND;

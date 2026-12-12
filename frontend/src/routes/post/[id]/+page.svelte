@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { setContext } from 'svelte';
 
-	import { PostLoadedStore } from '$lib/post/adapter/presenter/store/postLoadedStore';
-	import { RelatedPostsLoadedStore } from '$lib/post/adapter/presenter/store/relatedPostsLoadedStore';
-	import { PostViewModel } from '$lib/post/adapter/presenter/viewModel/postViewModel';
-	import PostContentPage from '$lib/post/framework/ui/PostContentPage.svelte';
-	import { getContainer } from '$lib/shared/framework/ui/containerContext';
+	import { PostLoadedStore } from '#lib/post/adapter/presenter/store/postLoadedStore.ts';
+	import { RelatedPostsLoadedStore } from '#lib/post/adapter/presenter/store/relatedPostsLoadedStore.ts';
+	import { PostViewModel } from '#lib/post/adapter/presenter/viewModel/postViewModel.ts';
+	import PostContentPage from '#lib/post/framework/ui/PostContentPage.svelte';
+	import { getContainer } from '#lib/shared/framework/ui/containerContext.ts';
 
 	import type { PageProps } from './$types';
 

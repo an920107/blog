@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { setContext } from 'svelte';
 
-	import { ImageDeletedStore } from '$lib/image/adapter/presenter/store/imageDeletedStore';
-	import { ImagesListedStore } from '$lib/image/adapter/presenter/store/imagesListedStore';
-	import { ImageUploadedStore } from '$lib/image/adapter/presenter/store/imageUploadedStore';
-	import { ImageInfoViewModel } from '$lib/image/adapter/presenter/viewModel/imageInfoViewModel';
-	import ImageOverallDashboardPage from '$lib/image/framework/ui/ImageOverallDashboardPage.svelte';
-	import { getContainer } from '$lib/shared/framework/ui/containerContext';
+	import { ImageDeletedStore } from '#lib/image/adapter/presenter/store/imageDeletedStore.ts';
+	import { ImagesListedStore } from '#lib/image/adapter/presenter/store/imagesListedStore.ts';
+	import { ImageUploadedStore } from '#lib/image/adapter/presenter/store/imageUploadedStore.ts';
+	import { ImageInfoViewModel } from '#lib/image/adapter/presenter/viewModel/imageInfoViewModel.ts';
+	import ImageOverallDashboardPage from '#lib/image/framework/ui/ImageOverallDashboardPage.svelte';
+	import { getContainer } from '#lib/shared/framework/ui/containerContext.ts';
 
 	import type { PageProps } from './$types';
 

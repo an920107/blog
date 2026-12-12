@@ -1,4 +1,4 @@
-import { WalletAddress } from '$lib/souvenir/domain/entity/walletAddress';
+import { WalletAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
 
 export class SouvenirContractSpec {
 	readonly chainId: number;

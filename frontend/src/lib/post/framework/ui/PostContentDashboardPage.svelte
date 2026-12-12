@@ -2,22 +2,22 @@
 	import { getContext, onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
 
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import { PostLoadedStore } from '$lib/post/adapter/presenter/store/postLoadedStore';
-	import { PostUpdatedStore } from '$lib/post/adapter/presenter/store/postUpdatedStore';
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import { PostLoadedStore } from '#lib/post/adapter/presenter/store/postLoadedStore.ts';
+	import { PostUpdatedStore } from '#lib/post/adapter/presenter/store/postUpdatedStore.ts';
 	import EditPostDialog, {
 		type EditPostDialogFormParams,
-	} from '$lib/post/framework/ui/EditPostDialog.svelte';
-	import MarkdownRenderer from '$lib/post/framework/ui/MarkdownRenderer.svelte';
-	import { HoverCard } from '$lib/shared/framework/components/ui/hover-card';
-	import HoverCardContent from '$lib/shared/framework/components/ui/hover-card/hover-card-content.svelte';
-	import HoverCardTrigger from '$lib/shared/framework/components/ui/hover-card/hover-card-trigger.svelte';
-	import Table from '$lib/shared/framework/components/ui/table/table.svelte';
-	import TableBody from '$lib/shared/framework/components/ui/table/table-body.svelte';
-	import TableCell from '$lib/shared/framework/components/ui/table/table-cell.svelte';
-	import TableHead from '$lib/shared/framework/components/ui/table/table-head.svelte';
-	import TableRow from '$lib/shared/framework/components/ui/table/table-row.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/post/framework/ui/EditPostDialog.svelte';
+	import MarkdownRenderer from '#lib/post/framework/ui/MarkdownRenderer.svelte';
+	import HoverCardContent from '#lib/shared/framework/components/ui/hover-card/hover-card-content.svelte';
+	import HoverCardTrigger from '#lib/shared/framework/components/ui/hover-card/hover-card-trigger.svelte';
+	import { HoverCard } from '#lib/shared/framework/components/ui/hover-card/index.ts';
+	import Table from '#lib/shared/framework/components/ui/table/table.svelte';
+	import TableBody from '#lib/shared/framework/components/ui/table/table-body.svelte';
+	import TableCell from '#lib/shared/framework/components/ui/table/table-cell.svelte';
+	import TableHead from '#lib/shared/framework/components/ui/table/table-head.svelte';
+	import TableRow from '#lib/shared/framework/components/ui/table/table-row.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	const { id }: { id: number } = $props();
 
@@ -144,9 +144,9 @@
 			</TableRow>
 			<TableRow>
 				<TableHead>{Strings.PUBLISHED_TIME}</TableHead>
-				<TableCell
-					>{post?.info.publishedTime?.toLocalISOString() ?? Strings.NOT_PUBLISHED}</TableCell
-				>
+				<TableCell>
+					{post?.info.publishedTime?.toLocalISOString() ?? Strings.NOT_PUBLISHED}
+				</TableCell>
 			</TableRow>
 			<TableRow>
 				<TableHead>{Strings.CONTENT_LENGTH}</TableHead>

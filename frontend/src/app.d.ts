@@ -5,7 +5,7 @@ declare global {
 		// interface Error {}
 
 		interface Locals {
-			container: import('$lib/container').Container;
+			container: import('#lib/container.ts').Container;
 		}
 
 		// interface PageData {}

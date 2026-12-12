@@ -5,8 +5,8 @@ import {
 	UserRejectedRequestError,
 } from 'viem';
 
-import { SouvenirError, SouvenirErrorCode } from '$lib/souvenir/domain/error/souvenirError';
-import { hasProviderErrorCode } from '$lib/souvenir/framework/web3/eip1193';
+import { SouvenirError, SouvenirErrorCode } from '#lib/souvenir/domain/error/souvenirError.ts';
+import { hasProviderErrorCode } from '#lib/souvenir/framework/web3/eip1193.ts';
 
 export function mapViemError(error: unknown): SouvenirError {
 	if (error instanceof SouvenirError) {

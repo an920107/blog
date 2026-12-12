@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 
+	import { ImageLoadedStore } from '#lib/image/adapter/presenter/store/imageLoadedStore.ts';
+	import Table from '#lib/shared/framework/components/ui/table/table.svelte';
+	import TableBody from '#lib/shared/framework/components/ui/table/table-body.svelte';
+	import TableCell from '#lib/shared/framework/components/ui/table/table-cell.svelte';
+	import TableHead from '#lib/shared/framework/components/ui/table/table-head.svelte';
+	import TableRow from '#lib/shared/framework/components/ui/table/table-row.svelte';
+	import { copyToClipboard } from '#lib/shared/framework/ui/copyToClipboard.ts';
+	import { Strings } from '#lib/strings.ts';
 	import { resolve } from '$app/paths';
-	import { ImageLoadedStore } from '$lib/image/adapter/presenter/store/imageLoadedStore';
-	import Table from '$lib/shared/framework/components/ui/table/table.svelte';
-	import TableBody from '$lib/shared/framework/components/ui/table/table-body.svelte';
-	import TableCell from '$lib/shared/framework/components/ui/table/table-cell.svelte';
-	import TableHead from '$lib/shared/framework/components/ui/table/table-head.svelte';
-	import TableRow from '$lib/shared/framework/components/ui/table/table-row.svelte';
-	import { copyToClipboard } from '$lib/shared/framework/ui/copyToClipboard';
-	import { Strings } from '$lib/strings';
 
 	const imageLoadedStore = getContext<ImageLoadedStore>(ImageLoadedStore.name);
 	const imageState = $derived($imageLoadedStore);

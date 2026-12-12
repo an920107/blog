@@ -1,9 +1,9 @@
 import {
 	type DehydratedLabelProps,
 	LabelViewModel,
-} from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-import type { PostInfo } from '$lib/post/domain/entity/postInfo';
-import { EnhancedDate } from '$lib/shared/adapter/presenter/enhancedDate';
+} from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+import type { PostInfo } from '#lib/post/domain/entity/postInfo.ts';
+import { EnhancedDate } from '#lib/shared/adapter/presenter/enhancedDate.ts';
 
 export class PostInfoViewModel {
 	readonly id: number;

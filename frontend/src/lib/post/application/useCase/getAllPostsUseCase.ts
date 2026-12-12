@@ -1,5 +1,5 @@
-import type { PostRepository } from '$lib/post/application/port/postRepository';
-import type { PostInfo } from '$lib/post/domain/entity/postInfo';
+import type { PostRepository } from '#lib/post/application/port/postRepository.ts';
+import type { PostInfo } from '#lib/post/domain/entity/postInfo.ts';
 
 export class GetAllPostsUseCase {
 	constructor(private readonly postRepository: PostRepository) {}

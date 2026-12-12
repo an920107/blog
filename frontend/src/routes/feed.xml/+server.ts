@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 
-import { buildFeedDocument } from '$lib/seo/framework/xml/feedDocument';
-import { Strings } from '$lib/strings';
+import { buildFeedDocument } from '#lib/seo/framework/xml/feedDocument.ts';
+import { Strings } from '#lib/strings.ts';
 
 import type { RequestHandler } from './$types';
 

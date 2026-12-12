@@ -1,9 +1,9 @@
 import { Feed, type Item } from 'feed';
 
-import { Environment } from '$lib/environment';
-import { Links } from '$lib/links';
-import type { PostPage } from '$lib/seo/domain/entity/postPage';
-import { Strings } from '$lib/strings';
+import { Environment } from '#lib/environment.ts';
+import { Links } from '#lib/links.ts';
+import type { PostPage } from '#lib/seo/domain/entity/postPage.ts';
+import { Strings } from '#lib/strings.ts';
 
 const FEED_LANGUAGE = 'zh-TW';
 

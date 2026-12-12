@@ -1,19 +1,19 @@
-import { dev } from '$app/environment';
-import { type AuthModule, createAuthModule } from '$lib/auth/composition';
-import { Environment } from '$lib/environment';
-import type { ImageInfoViewModel } from '$lib/image/adapter/presenter/viewModel/imageInfoViewModel';
-import { createImageModule, type ImageModule } from '$lib/image/composition';
-import type { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-import { createLabelModule, type LabelModule } from '$lib/label/composition';
-import type { PostInfoViewModel } from '$lib/post/adapter/presenter/viewModel/postInfoViewModel';
-import type { PostViewModel } from '$lib/post/adapter/presenter/viewModel/postViewModel';
-import { createPostModule, type PostModule } from '$lib/post/composition';
-import { createSeoModule, type SeoModule } from '$lib/seo/composition';
-import { DrawerConfiguredStore } from '$lib/shared/adapter/presenter/store/drawerConfiguredStore';
-import { ApiClient } from '$lib/shared/framework/http/apiClient';
-import { FetchHttpClient } from '$lib/shared/framework/http/fetchHttpClient';
-import { createMockFetch } from '$lib/shared/framework/mock/mockApiFetch';
-import { createSouvenirModule, type SouvenirModule } from '$lib/souvenir/composition';
+import { type AuthModule, createAuthModule } from '#lib/auth/composition.ts';
+import { Environment } from '#lib/environment.ts';
+import type { ImageInfoViewModel } from '#lib/image/adapter/presenter/viewModel/imageInfoViewModel.ts';
+import { createImageModule, type ImageModule } from '#lib/image/composition.ts';
+import type { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+import { createLabelModule, type LabelModule } from '#lib/label/composition.ts';
+import type { PostInfoViewModel } from '#lib/post/adapter/presenter/viewModel/postInfoViewModel.ts';
+import type { PostViewModel } from '#lib/post/adapter/presenter/viewModel/postViewModel.ts';
+import { createPostModule, type PostModule } from '#lib/post/composition.ts';
+import { createSeoModule, type SeoModule } from '#lib/seo/composition.ts';
+import { DrawerConfiguredStore } from '#lib/shared/adapter/presenter/store/drawerConfiguredStore.ts';
+import { ApiClient } from '#lib/shared/framework/http/apiClient.ts';
+import { FetchHttpClient } from '#lib/shared/framework/http/fetchHttpClient.ts';
+import { createMockFetch } from '#lib/shared/framework/mock/mockApiFetch.ts';
+import { createSouvenirModule, type SouvenirModule } from '#lib/souvenir/composition.ts';
+import { dev } from '$app/env';
 
 export class Container {
 	private readonly auth: AuthModule;

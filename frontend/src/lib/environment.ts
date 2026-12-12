@@ -1,10 +1,17 @@
-import { env } from '$env/dynamic/public';
+import {
+	PUBLIC_ADSENSE_CLIENT_ID,
+	PUBLIC_API_BASE_URL,
+	PUBLIC_APP_BASE_URL,
+	PUBLIC_GA_MEASUREMENT_ID,
+	PUBLIC_SENTRY_DSN,
+	PUBLIC_USE_MOCK_API,
+} from '$app/env/public';
 
 export abstract class Environment {
-	static readonly APP_BASE_URL = env.PUBLIC_APP_BASE_URL ?? 'http://localhost:5173/';
-	static readonly API_BASE_URL = env.PUBLIC_API_BASE_URL ?? 'http://localhost:5173/api/';
-	static readonly USE_MOCK_API = env.PUBLIC_USE_MOCK_API === 'true';
-	static readonly ADSENSE_CLIENT_ID = env.PUBLIC_ADSENSE_CLIENT_ID ?? '';
-	static readonly GA_MEASUREMENT_ID = env.PUBLIC_GA_MEASUREMENT_ID ?? '';
-	static readonly SENTRY_DSN = env.PUBLIC_SENTRY_DSN ?? '';
+	static readonly APP_BASE_URL = PUBLIC_APP_BASE_URL;
+	static readonly API_BASE_URL = PUBLIC_API_BASE_URL;
+	static readonly USE_MOCK_API = PUBLIC_USE_MOCK_API;
+	static readonly ADSENSE_CLIENT_ID = PUBLIC_ADSENSE_CLIENT_ID;
+	static readonly GA_MEASUREMENT_ID = PUBLIC_GA_MEASUREMENT_ID;
+	static readonly SENTRY_DSN = PUBLIC_SENTRY_DSN;
 }

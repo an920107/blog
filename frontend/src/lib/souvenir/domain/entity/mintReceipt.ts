@@ -1,4 +1,4 @@
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
 
 export class MintReceipt {
 	readonly txHash: HexAddress;

@@ -1,11 +1,11 @@
-import Root from '$lib/shared/framework/components/ui/table/table.svelte';
-import Body from '$lib/shared/framework/components/ui/table/table-body.svelte';
-import Caption from '$lib/shared/framework/components/ui/table/table-caption.svelte';
-import Cell from '$lib/shared/framework/components/ui/table/table-cell.svelte';
-import Footer from '$lib/shared/framework/components/ui/table/table-footer.svelte';
-import Head from '$lib/shared/framework/components/ui/table/table-head.svelte';
-import Header from '$lib/shared/framework/components/ui/table/table-header.svelte';
-import Row from '$lib/shared/framework/components/ui/table/table-row.svelte';
+import Root from '#lib/shared/framework/components/ui/table/table.svelte';
+import Body from '#lib/shared/framework/components/ui/table/table-body.svelte';
+import Caption from '#lib/shared/framework/components/ui/table/table-caption.svelte';
+import Cell from '#lib/shared/framework/components/ui/table/table-cell.svelte';
+import Footer from '#lib/shared/framework/components/ui/table/table-footer.svelte';
+import Head from '#lib/shared/framework/components/ui/table/table-head.svelte';
+import Header from '#lib/shared/framework/components/ui/table/table-header.svelte';
+import Row from '#lib/shared/framework/components/ui/table/table-row.svelte';
 
 export {
 	Body,

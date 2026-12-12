@@ -1,15 +1,15 @@
-import { CreatePostRequestDto } from '$lib/post/adapter/gateway/dto/createPostRequestDto';
-import { PostListQueryDto } from '$lib/post/adapter/gateway/dto/postListQueryDto';
-import { RelatedPostsQueryDto } from '$lib/post/adapter/gateway/dto/relatedPostsQueryDto';
-import { UpdatePostRequestDto } from '$lib/post/adapter/gateway/dto/updatePostRequestDto';
-import type { PostApiService } from '$lib/post/adapter/port/postApiService';
+import { CreatePostRequestDto } from '#lib/post/adapter/gateway/dto/createPostRequestDto.ts';
+import { PostListQueryDto } from '#lib/post/adapter/gateway/dto/postListQueryDto.ts';
+import { RelatedPostsQueryDto } from '#lib/post/adapter/gateway/dto/relatedPostsQueryDto.ts';
+import { UpdatePostRequestDto } from '#lib/post/adapter/gateway/dto/updatePostRequestDto.ts';
+import type { PostApiService } from '#lib/post/adapter/port/postApiService.ts';
 import type {
 	CreatePostDraftParams,
 	PostRepository,
 	UpdatePostParams,
-} from '$lib/post/application/port/postRepository';
-import type { Post } from '$lib/post/domain/entity/post';
-import type { PostInfo } from '$lib/post/domain/entity/postInfo';
+} from '#lib/post/application/port/postRepository.ts';
+import type { Post } from '#lib/post/domain/entity/post.ts';
+import type { PostInfo } from '#lib/post/domain/entity/postInfo.ts';
 
 export class PostRepositoryImpl implements PostRepository {
 	constructor(private readonly postApiService: PostApiService) {}

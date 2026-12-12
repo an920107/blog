@@ -1,8 +1,8 @@
 import type {
 	WalletDiscoveryHandle,
 	WalletGateway,
-} from '$lib/souvenir/application/port/walletGateway';
-import type { WalletOption } from '$lib/souvenir/domain/entity/walletOption';
+} from '#lib/souvenir/application/port/walletGateway.ts';
+import type { WalletOption } from '#lib/souvenir/domain/entity/walletOption.ts';
 
 export class DiscoverWalletsUseCase {
 	constructor(private readonly walletGateway: WalletGateway) {}

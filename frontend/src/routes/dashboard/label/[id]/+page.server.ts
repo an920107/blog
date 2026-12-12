@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 
-import type { Container } from '$lib/container';
-import type { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-import type { PostInfoViewModel } from '$lib/post/adapter/presenter/viewModel/postInfoViewModel';
-import { Strings } from '$lib/strings';
+import type { Container } from '#lib/container.ts';
+import type { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+import type { PostInfoViewModel } from '#lib/post/adapter/presenter/viewModel/postInfoViewModel.ts';
+import { Strings } from '#lib/strings.ts';
 
 import type { PageServerLoad } from './$types';
 

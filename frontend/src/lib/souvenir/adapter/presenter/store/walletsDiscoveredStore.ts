@@ -1,10 +1,10 @@
 import { get, type Readable, writable } from 'svelte/store';
 
-import type { ActionStore } from '$lib/shared/adapter/presenter/actionStore';
-import { AsyncState } from '$lib/shared/adapter/presenter/asyncState';
-import { WalletOptionViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletOptionViewModel';
-import type { WalletDiscoveryHandle } from '$lib/souvenir/application/port/walletGateway';
-import type { DiscoverWalletsUseCase } from '$lib/souvenir/application/useCase/discoverWalletsUseCase';
+import type { ActionStore } from '#lib/shared/adapter/presenter/actionStore.ts';
+import { AsyncState } from '#lib/shared/adapter/presenter/asyncState.ts';
+import { WalletOptionViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletOptionViewModel.ts';
+import type { WalletDiscoveryHandle } from '#lib/souvenir/application/port/walletGateway.ts';
+import type { DiscoverWalletsUseCase } from '#lib/souvenir/application/useCase/discoverWalletsUseCase.ts';
 
 type WalletsState = AsyncState<readonly WalletOptionViewModel[]>;
 

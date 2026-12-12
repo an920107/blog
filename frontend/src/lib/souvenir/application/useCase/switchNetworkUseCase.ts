@@ -1,6 +1,6 @@
-import type { WalletGateway } from '$lib/souvenir/application/port/walletGateway';
-import type { SouvenirContractSpec } from '$lib/souvenir/domain/entity/souvenirContractSpec';
-import type { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
+import type { WalletGateway } from '#lib/souvenir/application/port/walletGateway.ts';
+import type { SouvenirContractSpec } from '#lib/souvenir/domain/entity/souvenirContractSpec.ts';
+import type { WalletConnection } from '#lib/souvenir/domain/entity/walletConnection.ts';
 
 export class SwitchNetworkUseCase {
 	constructor(

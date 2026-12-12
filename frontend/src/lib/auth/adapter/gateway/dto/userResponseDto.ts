@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { User } from '$lib/auth/domain/entity/user';
+import { User } from '#lib/auth/domain/entity/user.ts';
 
 export const userResponseSchema = z.object({
 	id: z.int32(),

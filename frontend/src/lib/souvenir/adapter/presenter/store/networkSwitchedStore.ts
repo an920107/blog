@@ -1,7 +1,7 @@
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
-import { WalletConnectionViewModel } from '$lib/souvenir/adapter/presenter/viewModel/walletConnectionViewModel';
-import type { SwitchNetworkUseCase } from '$lib/souvenir/application/useCase/switchNetworkUseCase';
-import type { SouvenirContractSpec } from '$lib/souvenir/domain/entity/souvenirContractSpec';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
+import { WalletConnectionViewModel } from '#lib/souvenir/adapter/presenter/viewModel/walletConnectionViewModel.ts';
+import type { SwitchNetworkUseCase } from '#lib/souvenir/application/useCase/switchNetworkUseCase.ts';
+import type { SouvenirContractSpec } from '#lib/souvenir/domain/entity/souvenirContractSpec.ts';
 
 export class NetworkSwitchedStore extends BaseActionStore<WalletConnectionViewModel> {
 	constructor(

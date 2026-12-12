@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 
-	import { Environment } from '$lib/environment';
+	import { Environment } from '#lib/environment.ts';
 
 	const adsenseClientId = Environment.ADSENSE_CLIENT_ID;
 	const isAdsenseEnabled = adsenseClientId.startsWith('ca-pub-');

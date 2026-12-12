@@ -1,5 +1,5 @@
-import type { WalletAddress } from '$lib/souvenir/domain/entity/walletAddress';
-import type { WalletOption } from '$lib/souvenir/domain/entity/walletOption';
+import type { WalletAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
+import type { WalletOption } from '#lib/souvenir/domain/entity/walletOption.ts';
 
 export class WalletConnection {
 	readonly wallet: WalletOption;

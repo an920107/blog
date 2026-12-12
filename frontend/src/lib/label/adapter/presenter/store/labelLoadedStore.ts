@@ -1,7 +1,7 @@
-import { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-import type { GetLabelUseCase } from '$lib/label/application/useCase/getLabelUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
-import { Strings } from '$lib/strings';
+import { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+import type { GetLabelUseCase } from '#lib/label/application/useCase/getLabelUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
+import { Strings } from '#lib/strings.ts';
 
 export class LabelLoadedStore extends BaseActionStore<LabelViewModel, number> {
 	protected readonly notFoundMessage = Strings.LABEL_NOT_FOUND;

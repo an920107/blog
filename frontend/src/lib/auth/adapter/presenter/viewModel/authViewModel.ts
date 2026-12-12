@@ -1,7 +1,7 @@
 import {
 	type DehydratedUserProps,
 	UserViewModel,
-} from '$lib/auth/adapter/presenter/viewModel/userViewModel';
+} from '#lib/auth/adapter/presenter/viewModel/userViewModel.ts';
 
 export class AuthViewModel {
 	readonly user: UserViewModel | null;

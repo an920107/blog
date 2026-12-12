@@ -3,8 +3,8 @@ import z from 'zod';
 import {
 	LabelResponseDto,
 	labelResponseSchema,
-} from '$lib/label/adapter/gateway/dto/labelResponseDto';
-import { PostInfo } from '$lib/post/domain/entity/postInfo';
+} from '#lib/label/adapter/gateway/dto/labelResponseDto.ts';
+import { PostInfo } from '#lib/post/domain/entity/postInfo.ts';
 
 export const postInfoResponseSchema = z.object({
 	id: z.int32(),

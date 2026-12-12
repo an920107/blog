@@ -1,6 +1,6 @@
 <script>
-	import MottoAnimatedMark from '$lib/home/framework/ui/MottoAnimatedMark.svelte';
-	import { Strings } from '$lib/strings';
+	import MottoAnimatedMark from '#lib/home/framework/ui/MottoAnimatedMark.svelte';
+	import { Strings } from '#lib/strings.ts';
 </script>
 
 <div

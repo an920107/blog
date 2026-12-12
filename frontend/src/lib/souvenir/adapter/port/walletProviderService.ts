@@ -1,7 +1,7 @@
-import type { WalletOptionDto } from '$lib/souvenir/adapter/gateway/dto/walletOptionDto';
-import type { WalletSessionDto } from '$lib/souvenir/adapter/gateway/dto/walletSessionDto';
-import type { WalletDiscoveryHandle } from '$lib/souvenir/application/port/walletGateway';
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
+import type { WalletOptionDto } from '#lib/souvenir/adapter/gateway/dto/walletOptionDto.ts';
+import type { WalletSessionDto } from '#lib/souvenir/adapter/gateway/dto/walletSessionDto.ts';
+import type { WalletDiscoveryHandle } from '#lib/souvenir/application/port/walletGateway.ts';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
 
 export interface WalletProviderSessionEvents {
 	onAccountChanged(address: HexAddress | null): void;

@@ -1,5 +1,5 @@
-import type { WalletGateway } from '$lib/souvenir/application/port/walletGateway';
-import type { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
+import type { WalletGateway } from '#lib/souvenir/application/port/walletGateway.ts';
+import type { WalletConnection } from '#lib/souvenir/domain/entity/walletConnection.ts';
 
 export class ConnectWalletUseCase {
 	constructor(private readonly walletGateway: WalletGateway) {}

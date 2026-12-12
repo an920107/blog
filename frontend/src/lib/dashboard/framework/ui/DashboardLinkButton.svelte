@@ -1,9 +1,9 @@
 <script lang="ts">
 	/* eslint-disable svelte/no-navigation-without-resolve */
 
+	import type { DashboardLink } from '#lib/dashboard/framework/ui/dashboardLink.ts';
+	import { Button } from '#lib/shared/framework/components/ui/button/index.ts';
 	import { page } from '$app/state';
-	import type { DashboardLink } from '$lib/dashboard/framework/ui/dashboardLink';
-	import { Button } from '$lib/shared/framework/components/ui/button';
 
 	const { link }: { link: DashboardLink } = $props();
 

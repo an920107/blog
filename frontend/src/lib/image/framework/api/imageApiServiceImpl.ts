@@ -1,6 +1,6 @@
-import { ImageInfoResponseDto } from '$lib/image/adapter/gateway/dto/imageInfoResponseDto';
-import type { ImageApiService } from '$lib/image/adapter/port/imageApiService';
-import { ApiClient } from '$lib/shared/framework/http/apiClient';
+import { ImageInfoResponseDto } from '#lib/image/adapter/gateway/dto/imageInfoResponseDto.ts';
+import type { ImageApiService } from '#lib/image/adapter/port/imageApiService.ts';
+import { ApiClient } from '#lib/shared/framework/http/apiClient.ts';
 
 export class ImageApiServiceImpl implements ImageApiService {
 	constructor(private readonly apiClient: ApiClient) {}

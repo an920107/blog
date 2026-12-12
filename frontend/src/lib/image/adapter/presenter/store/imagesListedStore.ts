@@ -1,6 +1,6 @@
-import { ImageInfoViewModel } from '$lib/image/adapter/presenter/viewModel/imageInfoViewModel';
-import type { ListImagesUseCase } from '$lib/image/application/useCase/listImagesUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
+import { ImageInfoViewModel } from '#lib/image/adapter/presenter/viewModel/imageInfoViewModel.ts';
+import type { ListImagesUseCase } from '#lib/image/application/useCase/listImagesUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
 
 export class ImagesListedStore extends BaseActionStore<readonly ImageInfoViewModel[]> {
 	constructor(

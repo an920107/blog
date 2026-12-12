@@ -1,6 +1,8 @@
-import { sentrySvelteKit } from '@sentry/sveltekit';
+import { sentrySvelteKit } from '@sentry/sveltekit/vite';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
+import adapter from '@sveltejs/adapter-bun';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, loadEnv } from 'vite';
 
@@ -26,7 +28,10 @@ export default defineConfig(({ mode }) => {
 				})
 			),
 			tailwindcss(),
-			sveltekit(),
+			sveltekit({
+				preprocess: vitePreprocess(),
+				adapter: adapter(),
+			}),
 		],
 		define: {
 			'App.__VERSION__': JSON.stringify(version),

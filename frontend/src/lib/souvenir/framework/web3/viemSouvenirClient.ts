@@ -1,15 +1,15 @@
 import { createPublicClient, createWalletClient, custom, decodeEventLog } from 'viem';
 import { mainnet } from 'viem/chains';
 
-import { MintReceiptDto } from '$lib/souvenir/adapter/gateway/dto/mintReceiptDto';
-import { SouvenirEligibilityDto } from '$lib/souvenir/adapter/gateway/dto/souvenirEligibilityDto';
-import type { MintProgressObserver } from '$lib/souvenir/application/port/souvenirContractRepository';
-import type { SouvenirContractSpec } from '$lib/souvenir/domain/entity/souvenirContractSpec';
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
-import { SouvenirError, SouvenirErrorCode } from '$lib/souvenir/domain/error/souvenirError';
-import type { Eip1193Provider } from '$lib/souvenir/framework/web3/eip1193';
-import { SOUVENIR_EXTENSION_ABI } from '$lib/souvenir/framework/web3/souvenirAbi';
-import { mapViemError } from '$lib/souvenir/framework/web3/viemErrorMapper';
+import { MintReceiptDto } from '#lib/souvenir/adapter/gateway/dto/mintReceiptDto.ts';
+import { SouvenirEligibilityDto } from '#lib/souvenir/adapter/gateway/dto/souvenirEligibilityDto.ts';
+import type { MintProgressObserver } from '#lib/souvenir/application/port/souvenirContractRepository.ts';
+import type { SouvenirContractSpec } from '#lib/souvenir/domain/entity/souvenirContractSpec.ts';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
+import { SouvenirError, SouvenirErrorCode } from '#lib/souvenir/domain/error/souvenirError.ts';
+import type { Eip1193Provider } from '#lib/souvenir/framework/web3/eip1193.ts';
+import { SOUVENIR_EXTENSION_ABI } from '#lib/souvenir/framework/web3/souvenirAbi.ts';
+import { mapViemError } from '#lib/souvenir/framework/web3/viemErrorMapper.ts';
 
 export async function readEligibilityWithViem(
 	provider: Eip1193Provider,

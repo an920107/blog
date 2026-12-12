@@ -1,12 +1,12 @@
-import type { WalletProviderService } from '$lib/souvenir/adapter/port/walletProviderService';
+import type { WalletProviderService } from '#lib/souvenir/adapter/port/walletProviderService.ts';
 import type {
 	WalletDiscoveryHandle,
 	WalletGateway,
 	WalletSessionHandlers,
-} from '$lib/souvenir/application/port/walletGateway';
-import { WalletAddress } from '$lib/souvenir/domain/entity/walletAddress';
-import type { WalletConnection } from '$lib/souvenir/domain/entity/walletConnection';
-import type { WalletOption } from '$lib/souvenir/domain/entity/walletOption';
+} from '#lib/souvenir/application/port/walletGateway.ts';
+import { WalletAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
+import type { WalletConnection } from '#lib/souvenir/domain/entity/walletConnection.ts';
+import type { WalletOption } from '#lib/souvenir/domain/entity/walletOption.ts';
 
 export class WalletGatewayImpl implements WalletGateway {
 	constructor(private readonly walletProviderService: WalletProviderService) {}

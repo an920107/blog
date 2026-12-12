@@ -1,5 +1,5 @@
-import { Links } from '$lib/links';
-import type { HexAddress, WalletAddress } from '$lib/souvenir/domain/entity/walletAddress';
+import { Links } from '#lib/links.ts';
+import type { HexAddress, WalletAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
 
 export class WalletAddressViewModel {
 	readonly full: HexAddress;

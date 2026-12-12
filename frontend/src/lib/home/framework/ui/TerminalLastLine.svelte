@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 
-	import TerminalPromptLine from '$lib/home/framework/ui/TerminalPromptLine.svelte';
+	import TerminalPromptLine from '#lib/home/framework/ui/TerminalPromptLine.svelte';
 
 	let { text, onComplete: onCompleted }: { text: string; onComplete: () => void } = $props();
 

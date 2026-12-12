@@ -2,10 +2,10 @@
 	import type { ComponentProps } from 'svelte';
 	import { Drawer as DrawerPrimitive } from 'vaul-svelte';
 
-	import DrawerOverlay from '$lib/shared/framework/components/ui/drawer/drawer-overlay.svelte';
-	import DrawerPortal from '$lib/shared/framework/components/ui/drawer/drawer-portal.svelte';
-	import type { WithoutChildrenOrChild } from '$lib/shared/framework/components/utils';
-	import { cn } from '$lib/shared/framework/components/utils';
+	import DrawerOverlay from '#lib/shared/framework/components/ui/drawer/drawer-overlay.svelte';
+	import DrawerPortal from '#lib/shared/framework/components/ui/drawer/drawer-portal.svelte';
+	import type { WithoutChildrenOrChild } from '#lib/shared/framework/components/utils.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
 
 	let {
 		ref = $bindable(null),

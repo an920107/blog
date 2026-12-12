@@ -1,13 +1,13 @@
-import { WalletOptionDto } from '$lib/souvenir/adapter/gateway/dto/walletOptionDto';
-import { WalletSessionDto } from '$lib/souvenir/adapter/gateway/dto/walletSessionDto';
+import { WalletOptionDto } from '#lib/souvenir/adapter/gateway/dto/walletOptionDto.ts';
+import { WalletSessionDto } from '#lib/souvenir/adapter/gateway/dto/walletSessionDto.ts';
 import type {
 	WalletProviderService,
 	WalletProviderSessionEvents,
-} from '$lib/souvenir/adapter/port/walletProviderService';
-import type { WalletDiscoveryHandle } from '$lib/souvenir/application/port/walletGateway';
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
-import { SouvenirError, SouvenirErrorCode } from '$lib/souvenir/domain/error/souvenirError';
-import type { MockSouvenirScenario } from '$lib/souvenir/framework/mock/mockSouvenirScenario';
+} from '#lib/souvenir/adapter/port/walletProviderService.ts';
+import type { WalletDiscoveryHandle } from '#lib/souvenir/application/port/walletGateway.ts';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
+import { SouvenirError, SouvenirErrorCode } from '#lib/souvenir/domain/error/souvenirError.ts';
+import type { MockSouvenirScenario } from '#lib/souvenir/framework/mock/mockSouvenirScenario.ts';
 
 function createMockWalletOptions(): readonly WalletOptionDto[] {
 	return [

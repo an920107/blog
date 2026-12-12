@@ -1,7 +1,7 @@
-import { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
-import type { CreateLabelParams } from '$lib/label/application/port/labelRepository';
-import type { CreateLabelUseCase } from '$lib/label/application/useCase/createLabelUseCase';
-import { BaseActionStore } from '$lib/shared/adapter/presenter/baseActionStore';
+import { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
+import type { CreateLabelParams } from '#lib/label/application/port/labelRepository.ts';
+import type { CreateLabelUseCase } from '#lib/label/application/useCase/createLabelUseCase.ts';
+import { BaseActionStore } from '#lib/shared/adapter/presenter/baseActionStore.ts';
 
 export class LabelCreatedStore extends BaseActionStore<LabelViewModel, CreateLabelParams> {
 	constructor(private readonly createLabelUseCase: CreateLabelUseCase) {

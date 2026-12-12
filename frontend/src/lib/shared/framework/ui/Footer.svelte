@@ -1,8 +1,8 @@
 <script lang="ts">
+	import { Links } from '#lib/links.ts';
+	import { cn } from '#lib/shared/framework/components/utils.ts';
+	import { Strings } from '#lib/strings.ts';
 	import { resolve } from '$app/paths';
-	import { Links } from '$lib/links';
-	import { cn } from '$lib/shared/framework/components/utils';
-	import { Strings } from '$lib/strings';
 
 	const currentYear = new Date().getFullYear();
 </script>

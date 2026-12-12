@@ -14,41 +14,41 @@
 	import { getContext, onMount, tick } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 
-	import { LabelsListedStore } from '$lib/label/adapter/presenter/store/labelsListedStore';
-	import PostLabel from '$lib/label/framework/ui/PostLabel.svelte';
-	import { Button, buttonVariants } from '$lib/shared/framework/components/ui/button';
+	import { LabelsListedStore } from '#lib/label/adapter/presenter/store/labelsListedStore.ts';
+	import PostLabel from '#lib/label/framework/ui/PostLabel.svelte';
+	import { Button, buttonVariants } from '#lib/shared/framework/components/ui/button/index.ts';
 	import {
 		Command,
 		CommandGroup,
 		CommandInput,
 		CommandItem,
 		CommandList,
-	} from '$lib/shared/framework/components/ui/command';
+	} from '#lib/shared/framework/components/ui/command/index.ts';
 	import {
 		Dialog,
 		DialogContent,
 		DialogFooter,
 		DialogHeader,
 		DialogTitle,
-	} from '$lib/shared/framework/components/ui/dialog';
+	} from '#lib/shared/framework/components/ui/dialog/index.ts';
 	import {
 		Drawer,
 		DrawerContent,
 		DrawerFooter,
 		DrawerHeader,
 		DrawerTitle,
-	} from '$lib/shared/framework/components/ui/drawer';
-	import Input from '$lib/shared/framework/components/ui/input/input.svelte';
-	import Label from '$lib/shared/framework/components/ui/label/label.svelte';
+	} from '#lib/shared/framework/components/ui/drawer/index.ts';
+	import Input from '#lib/shared/framework/components/ui/input/input.svelte';
+	import Label from '#lib/shared/framework/components/ui/label/label.svelte';
 	import {
 		Popover,
 		PopoverContent,
 		PopoverTrigger,
-	} from '$lib/shared/framework/components/ui/popover';
-	import Tooltip from '$lib/shared/framework/components/ui/tooltip/tooltip.svelte';
-	import TooltipContent from '$lib/shared/framework/components/ui/tooltip/tooltip-content.svelte';
-	import TooltipTrigger from '$lib/shared/framework/components/ui/tooltip/tooltip-trigger.svelte';
-	import { Strings } from '$lib/strings';
+	} from '#lib/shared/framework/components/ui/popover/index.ts';
+	import Tooltip from '#lib/shared/framework/components/ui/tooltip/tooltip.svelte';
+	import TooltipContent from '#lib/shared/framework/components/ui/tooltip/tooltip-content.svelte';
+	import TooltipTrigger from '#lib/shared/framework/components/ui/tooltip/tooltip-trigger.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	let {
 		defaultValues = {},
@@ -218,8 +218,9 @@
 						{#if label}
 							<PostLabel {label} />
 						{:else}
-							<span class="text-base text-muted-foreground">{Strings.LABEL_SELECT_PLACEHOLDER}</span
-							>
+							<span class="text-base text-muted-foreground">
+								{Strings.LABEL_SELECT_PLACEHOLDER}
+							</span>
 						{/if}
 					{:else}
 						<span class="text-base text-muted-foreground">{Strings.LABEL_SELECT_PLACEHOLDER}</span>

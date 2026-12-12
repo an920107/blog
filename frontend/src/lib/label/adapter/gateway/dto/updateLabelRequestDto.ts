@@ -1,5 +1,5 @@
-import { ColorDto } from '$lib/label/adapter/gateway/dto/colorDto';
-import type { UpdateLabelParams } from '$lib/label/application/port/labelRepository';
+import { ColorDto } from '#lib/label/adapter/gateway/dto/colorDto.ts';
+import type { UpdateLabelParams } from '#lib/label/application/port/labelRepository.ts';
 
 export class UpdateLabelRequestDto {
 	readonly name: string;

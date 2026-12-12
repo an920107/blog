@@ -1,5 +1,5 @@
-import type { PostRepository } from '$lib/post/application/port/postRepository';
-import type { Post } from '$lib/post/domain/entity/post';
+import type { PostRepository } from '#lib/post/application/port/postRepository.ts';
+import type { Post } from '#lib/post/domain/entity/post.ts';
 
 export class GetRelatedPostsUseCase {
 	constructor(private readonly postRepository: PostRepository) {}

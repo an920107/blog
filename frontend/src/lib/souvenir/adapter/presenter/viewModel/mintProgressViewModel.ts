@@ -1,5 +1,5 @@
-import { Links } from '$lib/links';
-import type { HexAddress } from '$lib/souvenir/domain/entity/walletAddress';
+import { Links } from '#lib/links.ts';
+import type { HexAddress } from '#lib/souvenir/domain/entity/walletAddress.ts';
 
 export type MintProgressStage = 'idle' | 'simulating' | 'confirming-wallet' | 'pending-tx';
 

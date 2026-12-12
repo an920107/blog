@@ -1,4 +1,4 @@
-import { parsePostListSearchParams } from '$lib/post/framework/ui/postListSearchParams';
+import { parsePostListSearchParams } from '#lib/post/framework/ui/postListSearchParams.ts';
 
 import type { PageServerLoad } from './$types';
 

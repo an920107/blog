@@ -1,6 +1,6 @@
 <script lang="ts">
-	import MarkdownRenderer from '$lib/post/framework/ui/MarkdownRenderer.svelte';
-	import generateTitle from '$lib/shared/framework/ui/generateTitle';
+	import MarkdownRenderer from '#lib/post/framework/ui/MarkdownRenderer.svelte';
+	import generateTitle from '#lib/shared/framework/ui/generateTitle.ts';
 
 	const { title, content }: { title?: string; content: string } = $props();
 </script>

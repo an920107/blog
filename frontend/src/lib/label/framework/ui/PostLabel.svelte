@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { LabelViewModel } from '$lib/label/adapter/presenter/viewModel/labelViewModel';
+	import type { LabelViewModel } from '#lib/label/adapter/presenter/viewModel/labelViewModel.ts';
 
 	const { label }: { label: LabelViewModel } = $props();
 </script>

@@ -2,9 +2,9 @@
 	import type { Command as CommandPrimitive, Dialog as DialogPrimitive } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 
-	import Command from '$lib/shared/framework/components/ui/command/command.svelte';
-	import * as Dialog from '$lib/shared/framework/components/ui/dialog/index.js';
-	import type { WithoutChildrenOrChild } from '$lib/shared/framework/components/utils.js';
+	import Command from '#lib/shared/framework/components/ui/command/command.svelte';
+	import * as Dialog from '#lib/shared/framework/components/ui/dialog/index.js';
+	import type { WithoutChildrenOrChild } from '#lib/shared/framework/components/utils.js';
 
 	let {
 		open = $bindable(false),

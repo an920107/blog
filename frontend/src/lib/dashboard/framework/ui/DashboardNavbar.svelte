@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { DashboardLink } from '$lib/dashboard/framework/ui/dashboardLink';
-	import DashboardLinkButton from '$lib/dashboard/framework/ui/DashboardLinkButton.svelte';
-	import { Strings } from '$lib/strings';
+	import type { DashboardLink } from '#lib/dashboard/framework/ui/dashboardLink.ts';
+	import DashboardLinkButton from '#lib/dashboard/framework/ui/DashboardLinkButton.svelte';
+	import { Strings } from '#lib/strings.ts';
 
 	const { links }: { links: DashboardLink[] } = $props();
 </script>

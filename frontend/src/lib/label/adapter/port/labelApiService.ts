@@ -1,6 +1,6 @@
-import type { CreateLabelRequestDto } from '$lib/label/adapter/gateway/dto/createLabelRequestDto';
-import type { LabelResponseDto } from '$lib/label/adapter/gateway/dto/labelResponseDto';
-import type { UpdateLabelRequestDto } from '$lib/label/adapter/gateway/dto/updateLabelRequestDto';
+import type { CreateLabelRequestDto } from '#lib/label/adapter/gateway/dto/createLabelRequestDto.ts';
+import type { LabelResponseDto } from '#lib/label/adapter/gateway/dto/labelResponseDto.ts';
+import type { UpdateLabelRequestDto } from '#lib/label/adapter/gateway/dto/updateLabelRequestDto.ts';
 
 export interface LabelApiService {
 	getAllLabels(): Promise<LabelResponseDto[]>;
